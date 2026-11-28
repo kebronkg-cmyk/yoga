@@ -34,20 +34,20 @@
   .bf-top { position: absolute; top: 12mm; right: 18mm; width: 34mm; opacity: .95; }
   .bf-small { position: absolute; width: 11mm; opacity: .7; }
   .bf-a { top: 31mm; right: 82mm; transform: rotate(-18deg); }
-  .bf-b { bottom: 32mm; right: 22mm; left: auto; transform: rotate(14deg); width: 9mm; opacity: .55; }
+  .bf-b { bottom: 40mm; right: 22mm; left: auto; transform: rotate(14deg); width: 9mm; opacity: .55; }
   .dots { position: absolute; top: 26mm; right: 50mm; width: 30mm; opacity: .5; }
 
   header .name { font-size: 20pt; letter-spacing: .5px; margin: 0; font-weight: 400; }
   header .role { color: var(--sage); text-transform: uppercase; letter-spacing: 2.5px; font-size: 7.5pt; font-weight: 500; margin-top: 2px; }
   header .contact { color: var(--muted); font-size: 8.5pt; margin-top: 4px; }
 
-  .title-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 9mm; padding-bottom: 3mm; border-bottom: 1px solid var(--line); }
+  .title-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 6mm; padding-bottom: 3mm; border-bottom: 1px solid var(--line); }
   h1 { font-size: 26pt; margin: 0; font-weight: 400; line-height: 1; }
   h1 span { color: var(--rose); }
   .meta { text-align: right; font-size: 8.5pt; color: var(--muted); line-height: 1.6; }
   .meta b { color: var(--ink); font-weight: 500; }
 
-  .intro { margin: 5mm 0 4mm; }
+  .intro { margin: 4mm 0 3mm; }
 
   table { width: 100%; border-collapse: collapse; }
   th { text-align: left; font-weight: 500; font-size: 7.5pt; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); padding: 0 0 2mm; border-bottom: 1px solid var(--line); }
@@ -63,7 +63,7 @@
   .total .l small { display: block; font-weight: 300; color: var(--muted); font-size: 8pt; }
   .total .v { font-size: 17pt; }
 
-  .cols { display: flex; gap: 8mm; margin-top: 4mm; }
+  .cols { display: flex; gap: 8mm; margin-top: 3mm; }
   .box { flex: 1; }
   h2 { font-size: 11.5pt; font-weight: 400; margin: 0 0 2mm; }
   h2::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--rose); margin-right: 7px; vertical-align: middle; }
@@ -75,7 +75,7 @@
 
   .sign { display: flex; gap: 12mm; margin-top: 9mm; }
   .sign div { flex: 1; border-top: 1px solid var(--ink); padding-top: 1.5mm; font-size: 8pt; color: var(--muted); }
-  .sign-label { margin: 3mm 0 0; font-weight: 500; }
+  .sign-label { margin: 1mm 0 0; font-weight: 500; }
 
   footer { position: absolute; bottom: 7mm; left: 20mm; right: 20mm; text-align: center; font-size: 7.8pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 2.5mm; }
 </style>
@@ -206,7 +206,10 @@
   </div>
 
   <p class="sign-label">Angebot angenommen</p>
-  <div class="sign">
+  <div class="sign" style="margin-top:7mm">
+    <div>Name und Anschrift der Auftraggeberin</div>
+  </div>
+  <div class="sign" style="margin-top:7mm">
     <div>Ort, Datum</div>
     <div>Unterschrift</div>
   </div>
