@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Angebot Webdesign & Print</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #3b3a36;
+    --muted: #8a857c;
+    --sage: #7f9a83;
+    --rose: #d9a5a0;
+    --lav: #b6a6c9;
+    --line: #e7e1d8;
+    --soft: #f7f3ee;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  body {
+    font-family: "Inter", sans-serif;
+    font-weight: 300;
+    color: var(--ink);
+    font-size: 9.6pt;
+    line-height: 1.45;
+  }
+  .page {
+    width: 210mm; height: 297mm;
+    padding: 16mm 20mm 14mm;
+    position: relative; overflow: hidden;
+  }
+  .serif { font-family: "Bitstream Charter", "Caladea", serif; }
+
+  /* Deko */
+  .bf-top { position: absolute; top: 12mm; right: 18mm; width: 34mm; opacity: .95; }
+  .bf-small { position: absolute; width: 11mm; opacity: .7; }
+  .bf-a { top: 31mm; right: 82mm; transform: rotate(-18deg); }
+  .bf-b { bottom: 32mm; right: 22mm; left: auto; transform: rotate(14deg); width: 9mm; opacity: .55; }
+  .dots { position: absolute; top: 26mm; right: 50mm; width: 30mm; opacity: .5; }
+
+  header .name { font-size: 20pt; letter-spacing: .5px; margin: 0; font-weight: 400; }
+  header .role { color: var(--sage); text-transform: uppercase; letter-spacing: 2.5px; font-size: 7.5pt; font-weight: 500; margin-top: 2px; }
+  header .contact { color: var(--muted); font-size: 8.5pt; margin-top: 4px; }
+
+  .title-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 9mm; padding-bottom: 3mm; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 26pt; margin: 0; font-weight: 400; line-height: 1; }
+  h1 span { color: var(--rose); }
+  .meta { text-align: right; font-size: 8.5pt; color: var(--muted); line-height: 1.6; }
+  .meta b { color: var(--ink); font-weight: 500; }
+
+  .intro { margin: 5mm 0 4mm; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 500; font-size: 7.5pt; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); padding: 0 0 2mm; border-bottom: 1px solid var(--line); }
+  th:last-child, td.p { text-align: right; white-space: nowrap; }
+  td { padding: 1.9mm 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.p { font-weight: 400; padding-left: 6mm; }
+  td .t { font-weight: 500; }
+  td .d { color: var(--muted); font-size: 8.5pt; }
+  tr.group td { border-bottom: none; padding: 3mm 0 0.5mm; color: var(--sage); font-weight: 500; font-size: 8pt; text-transform: uppercase; letter-spacing: 2px; }
+
+  .total { display: flex; justify-content: space-between; align-items: center; background: var(--soft); border-radius: 3mm; padding: 3.5mm 5mm; margin-top: 4mm; }
+  .total .l { font-weight: 500; }
+  .total .l small { display: block; font-weight: 300; color: var(--muted); font-size: 8pt; }
+  .total .v { font-size: 17pt; }
+
+  .cols { display: flex; gap: 8mm; margin-top: 4mm; }
+  .box { flex: 1; }
+  h2 { font-size: 11.5pt; font-weight: 400; margin: 0 0 2mm; }
+  h2::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--rose); margin-right: 7px; vertical-align: middle; }
+  .row { display: flex; justify-content: space-between; padding: 1.6mm 0; border-bottom: 1px dashed var(--line); }
+  .row span:last-child { white-space: nowrap; padding-left: 4mm; }
+  .note { color: var(--muted); font-size: 8.3pt; margin-top: 2mm; }
+  ul { margin: 0; padding-left: 4mm; }
+  li { margin: 0 0 1.2mm; }
+
+  .sign { display: flex; gap: 12mm; margin-top: 9mm; }
+  .sign div { flex: 1; border-top: 1px solid var(--ink); padding-top: 1.5mm; font-size: 8pt; color: var(--muted); }
+  .sign-label { margin: 3mm 0 0; font-weight: 500; }
+
+  footer { position: absolute; bottom: 7mm; left: 20mm; right: 20mm; text-align: center; font-size: 7.8pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 2.5mm; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- großer Schmetterling -->
+  <svg class="bf-top" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="w1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e9c1bc"/><stop offset="1" stop-color="#d39a95"/>
+      </linearGradient>
+      <linearGradient id="w2" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#cbbedb"/><stop offset="1" stop-color="#a996c0"/>
+      </linearGradient>
+    </defs>
+    <g transform="rotate(-10 60 50)">
+      <path d="M58 46 C40 14, 6 6, 8 30 C9 46, 30 52, 58 50 Z" fill="url(#w1)"/>
+      <path d="M62 46 C80 14, 114 6, 112 30 C111 46, 90 52, 62 50 Z" fill="url(#w1)"/>
+      <path d="M58 52 C34 54, 18 70, 28 82 C38 92, 54 74, 58 56 Z" fill="url(#w2)"/>
+      <path d="M62 52 C86 54, 102 70, 92 82 C82 92, 66 74, 62 56 Z" fill="url(#w2)"/>
+      <circle cx="24" cy="28" r="4" fill="#fff" opacity=".55"/>
+      <circle cx="96" cy="28" r="4" fill="#fff" opacity=".55"/>
+      <circle cx="36" cy="74" r="2.6" fill="#fff" opacity=".5"/>
+      <circle cx="84" cy="74" r="2.6" fill="#fff" opacity=".5"/>
+      <ellipse cx="60" cy="54" rx="2.6" ry="16" fill="#6f6a63"/>
+      <path d="M59 39 C56 30, 52 25, 47 22" stroke="#6f6a63" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <path d="M61 39 C64 30, 68 25, 73 22" stroke="#6f6a63" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <circle cx="47" cy="22" r="1.6" fill="#6f6a63"/><circle cx="73" cy="22" r="1.6" fill="#6f6a63"/>
+    </g>
+  </svg>
+
+  <!-- gepunktete Flugbahn -->
+  <svg class="dots" viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg">
+    <path d="M2 34 C 25 10, 45 40, 65 18 S 92 6, 98 4" fill="none" stroke="#b6a6c9" stroke-width="1.4" stroke-dasharray="1.5 4" stroke-linecap="round"/>
+  </svg>
+
+  <!-- kleine Schmetterlinge -->
+  <svg class="bf-small bf-a" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M58 46 C40 14, 6 6, 8 30 C9 46, 30 52, 58 50 Z" fill="#b6a6c9"/>
+    <path d="M62 46 C80 14, 114 6, 112 30 C111 46, 90 52, 62 50 Z" fill="#b6a6c9"/>
+    <path d="M58 52 C34 54, 18 70, 28 82 C38 92, 54 74, 58 56 Z" fill="#d9a5a0"/>
+    <path d="M62 52 C86 54, 102 70, 92 82 C82 92, 66 74, 62 56 Z" fill="#d9a5a0"/>
+    <ellipse cx="60" cy="54" rx="3" ry="15" fill="#6f6a63"/>
+  </svg>
+  <svg class="bf-small bf-b" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M58 46 C40 14, 6 6, 8 30 C9 46, 30 52, 58 50 Z" fill="#7f9a83"/>
+    <path d="M62 46 C80 14, 114 6, 112 30 C111 46, 90 52, 62 50 Z" fill="#7f9a83"/>
+    <path d="M58 52 C34 54, 18 70, 28 82 C38 92, 54 74, 58 56 Z" fill="#b6c7b8"/>
+    <path d="M62 52 C86 54, 102 70, 92 82 C82 92, 66 74, 62 56 Z" fill="#b6c7b8"/>
+    <ellipse cx="60" cy="54" rx="3" ry="15" fill="#6f6a63"/>
+  </svg>
+
+  <header>
+    <p class="name serif">Kebron Gebretensae</p>
+    <div class="role">Webdesign &amp; Grafik</div>
+    <div class="contact">kebron.kg@gmail.com</div>
+  </header>
+
+  <div class="title-row">
+    <h1 class="serif">Angebot<span>.</span></h1>
+    <div class="meta">
+      Angebots-Nr. <b>2026-001</b><br>
+      Datum <b>28.11.2026</b><br>
+      Gültig bis <b>28.12.2026</b>
+    </div>
+  </div>
+
+  <p class="intro">Vielen Dank für das schöne Gespräch! Hier ist mein Angebot für deine Websites zu Yoga und Kindercoaching sowie für die passenden Drucksachen.</p>
+
+  <table>
+    <thead><tr><th>Leistung</th><th>Preis</th></tr></thead>
+    <tbody>
+      <tr class="group"><td colspan="2">Websites</td></tr>
+      <tr>
+        <td><div class="t">Landing-Page Yoga</div>
+          <div class="d">Onepager mit bis zu 6 Abschnitten, mobil optimiert, Kontaktformular, Impressum &amp; Datenschutz</div></td>
+        <td class="p">650,00 €</td>
+      </tr>
+      <tr>
+        <td><div class="t">Landing-Page Kindercoaching an Schulen</div>
+          <div class="d">Onepager mit bis zu 6 Abschnitten, mobil optimiert, Kontaktformular, Impressum &amp; Datenschutz</div></td>
+        <td class="p">650,00 €</td>
+      </tr>
+      <tr class="group"><td colspan="2">Print-Design</td></tr>
+      <tr>
+        <td><div class="t">Flyer-Design Yoga</div><div class="d">Beidseitig, inkl. druckfertiger Daten</div></td>
+        <td class="p">220,00 €</td>
+      </tr>
+      <tr>
+        <td><div class="t">Flyer-Design Kindercoaching</div><div class="d">Beidseitig, inkl. druckfertiger Daten</div></td>
+        <td class="p">220,00 €</td>
+      </tr>
+      <tr>
+        <td><div class="t">Visitenkarten-Design Yoga</div><div class="d">Vorder- und Rückseite, inkl. druckfertiger Daten</div></td>
+        <td class="p">120,00 €</td>
+      </tr>
+      <tr>
+        <td><div class="t">Visitenkarten-Design Kindercoaching</div><div class="d">Vorder- und Rückseite, inkl. druckfertiger Daten</div></td>
+        <td class="p">120,00 €</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="total">
+    <div class="l">Gesamtbetrag (einmalig)<small>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</small></div>
+    <div class="v serif">1.980,00 €</div>
+  </div>
+
+  <div class="cols">
+    <div class="box">
+      <h2 class="serif">Inklusive</h2>
+      <ul>
+        <li>3 Korrekturschleifen je Website</li>
+        <li>2 Korrekturschleifen je Print-Design</li>
+        <li>Hosting &amp; Domains im 1. Jahr</li>
+      </ul>
+      <p class="note">Weitere Korrekturrunden werden pauschal nach Umfang berechnet. Den Preis stimmen wir vorher gemeinsam ab. Druckkosten sind nicht enthalten.</p>
+    </div>
+    <div class="box">
+      <h2 class="serif">Optional, monatlich kündbar</h2>
+      <div class="row"><span>Website-Pflege<span style="display:block;color:var(--muted);font-size:8.3pt">Texte, Bilder, Events, Workshops, Schrift</span></span><span>20,00 € / Monat</span></div>
+      <div class="row"><span>Google SEO</span><span>35,00 € / Monat</span></div>
+      <h2 class="serif" style="margin-top:4mm">Zahlung</h2>
+      <p style="margin:0">Jeweils nach Fertigstellung der Website bzw. der Druckdaten.</p>
+    </div>
+  </div>
+
+  <p class="sign-label">Angebot angenommen</p>
+  <div class="sign">
+    <div>Ort, Datum</div>
+    <div>Unterschrift</div>
+  </div>
+
+  <footer>Kebron Gebretensae · Webdesign &amp; Grafik · kebron.kg@gmail.com</footer>
+</div>
+</body>
+</html>
