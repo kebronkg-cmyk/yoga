@@ -64,11 +64,12 @@
   .total .v { font-size: 17pt; }
 
   .cols { display: flex; gap: 8mm; margin-top: 3mm; }
-  .box { flex: 1; }
+  .box { flex: 1 1 0; min-width: 0; }
   h2 { font-size: 11.5pt; font-weight: 400; margin: 0 0 2mm; }
   h2::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--rose); margin-right: 7px; vertical-align: middle; }
   .row { display: flex; justify-content: space-between; padding: 1.6mm 0; border-bottom: 1px dashed var(--line); }
-  .row span:last-child { white-space: nowrap; padding-left: 4mm; }
+  .row > span:first-child { flex: 1 1 auto; min-width: 0; }
+  .row > span:last-child { white-space: nowrap; padding-left: 4mm; flex: none; }
   .note { color: var(--muted); font-size: 8.3pt; margin-top: 2mm; }
   ul { margin: 0; padding-left: 4mm; }
   li { margin: 0 0 1.2mm; }
@@ -93,43 +94,35 @@
   <div class="title-row">
     <h1 class="serif">Angebot<span>.</span></h1>
     <div class="meta">
-      Angebots-Nr. <b>2026-001</b><br>
-      Datum <b>29.11.2026</b><br>
-      Gültig bis <b>29.12.2026</b>
+      Angebots-Nr. <b>2026-002</b><br>
+      Datum <b>30.11.2026</b><br>
+      Gültig bis <b>30.12.2026</b>
     </div>
   </div>
 
-  <p class="intro">Vielen Dank für das schöne Gespräch! Hier ist mein Angebot für deine Websites zu Yoga und Kindercoaching sowie für die passenden Drucksachen.</p>
+  <p class="intro">Danke für dein Feedback! Hier ist das angepasste Angebot für deine Website zu Yoga &amp; Resilienz und die passenden Drucksachen.</p>
 
   <table>
     <thead><tr><th>Leistung</th><th>Preis</th></tr></thead>
     <tbody>
-      <tr class="group"><td colspan="2">Websites</td></tr>
+      <tr class="group"><td colspan="2">Website</td></tr>
       <tr>
-        <td><div class="t">Landing-Page Yoga</div>
-          <div class="d">Onepager, mobil optimiert, Kontaktformular, Impressum &amp; Datenschutz</div></td>
-        <td class="p">650,00 €</td>
+        <td><div class="t">Website Yoga &amp; Resilienz – eine Domain, zwei Landing-Pages</div>
+          <div class="d">Startseite, Landing-Page Yoga, Landing-Page Resilienz, Kontakt, Impressum &amp; Datenschutz · mobil optimiert, Kontaktformular · Typografie, Farben &amp; Layout · Einbindung deiner Fotos, Grafiken, Videos &amp; Texte</div></td>
+        <td class="p">1.300,00 €</td>
       </tr>
       <tr>
-        <td><div class="t">Landing-Page Kindercoaching an Schulen</div>
-          <div class="d">Onepager, mobil optimiert, Kontaktformular, Impressum &amp; Datenschutz</div></td>
-        <td class="p">650,00 €</td>
+        <td><div class="t">Einrichtung von Domain, Hosting &amp; E-Mail-Postfächern</div>
+          <div class="d">Domain und Postfächer laufen auf deinen Namen</div></td>
+        <td class="p">inklusive</td>
       </tr>
       <tr class="group"><td colspan="2">Print-Design</td></tr>
       <tr>
-        <td><div class="t">Flyer-Design Yoga</div><div class="d">Beidseitig, inkl. druckfertiger Daten</div></td>
+        <td><div class="t">Falzflyer Resilienz, dreiteilig (6 Seiten)</div><div class="d">Überarbeitung deiner Entwürfe, inkl. druckfertiger Daten</div></td>
         <td class="p">220,00 €</td>
       </tr>
       <tr>
-        <td><div class="t">Flyer-Design Kindercoaching</div><div class="d">Beidseitig, inkl. druckfertiger Daten</div></td>
-        <td class="p">220,00 €</td>
-      </tr>
-      <tr>
-        <td><div class="t">Visitenkarten-Design Yoga</div><div class="d">Vorder- und Rückseite, inkl. druckfertiger Daten</div></td>
-        <td class="p">120,00 €</td>
-      </tr>
-      <tr>
-        <td><div class="t">Visitenkarten-Design Kindercoaching</div><div class="d">Vorder- und Rückseite, inkl. druckfertiger Daten</div></td>
+        <td><div class="t">Visitenkarte Yoga &amp; Resilienz</div><div class="d">Beidseitiges Layout, inkl. druckfertiger Daten</div></td>
         <td class="p">120,00 €</td>
       </tr>
     </tbody>
@@ -137,33 +130,35 @@
 
   <div class="total">
     <div class="l">Gesamtbetrag (einmalig)<small>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</small></div>
-    <div class="v serif">1.980,00 €</div>
+    <div class="v serif">1.640,00 €</div>
   </div>
 
   <div class="cols">
     <div class="box">
       <h2 class="serif">Inklusive</h2>
       <ul>
-        <li>3 Korrekturschleifen je Website</li>
+        <li>3 Korrekturschleifen für die Website</li>
         <li>2 Korrekturschleifen je Print-Design</li>
-        <li>Hosting &amp; Domains im 1. Jahr</li>
+        <li>Bilder zuschneiden &amp; fürs Web optimieren</li>
       </ul>
-      <p class="note">Weitere Korrekturrunden werden pauschal nach Umfang berechnet. Den Preis stimmen wir vorher gemeinsam ab. Druckkosten sind nicht enthalten.</p>
+      <p class="note">Weitere Korrekturrunden: kleine Änderungen ca. 50 €, größere ca. 100–150 €, immer vorher abgestimmt. Druckkosten sind nicht enthalten.</p>
+      <h2 class="serif" style="margin-top:3mm">Laufende Kosten</h2>
+      <p style="margin:0">Hosting: 0 €. Domain &amp; E-Mail-Paket direkt beim Anbieter auf deinen Namen: ca. 3–5 € / Monat.</p>
     </div>
     <div class="box">
       <h2 class="serif">Optional, monatlich kündbar</h2>
-      <div class="row"><span>Website-Pflege<span style="display:block;color:var(--muted);font-size:8.3pt">Texte, Bilder, Events, Workshops, Schrift</span></span><span>20,00 € / Monat</span></div>
-      <div class="row"><span>Google SEO</span><span>35,00 € / Monat</span></div>
+      <div class="row"><span>Website-Pflege<span style="display:block;color:var(--muted);font-size:8.3pt">Bis ca. 1 Std./Monat: Texte, Bilder, Termine, Workshops</span></span><span>20,00 € / Monat</span></div>
+      <div class="row"><span>Google SEO<span style="display:block;color:var(--muted);font-size:8.3pt">Optimierung für Google, Unternehmensprofil, Monatsbericht</span></span><span>35,00 € / Monat</span></div>
       <h2 class="serif" style="margin-top:4mm">Zahlung</h2>
       <p style="margin:0">Jeweils nach Fertigstellung der Website bzw. der Druckdaten.</p>
     </div>
   </div>
 
   <p class="sign-label">Angebot angenommen</p>
-  <div class="sign" style="margin-top:7mm">
+  <div class="sign" style="margin-top:6mm">
     <div>Name und Anschrift der Auftraggeberin</div>
   </div>
-  <div class="sign" style="margin-top:7mm">
+  <div class="sign" style="margin-top:6mm">
     <div>Ort, Datum</div>
     <div>Unterschrift</div>
   </div>
