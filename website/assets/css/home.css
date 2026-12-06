@@ -61,7 +61,7 @@
 @media(max-width:860px){.h-worlds{grid-template-columns:1fr}.world{min-height:600px}.world-res .bf{--bf-w:min(60vw,280px)}}
 
 /* Leitsatz */
-.h-motto{background:var(--wald);color:var(--creme);text-align:center;position:relative;overflow:hidden}
+.h-motto{background:url(../img/wc/wc-band-yoga.webp) center/cover no-repeat;color:var(--creme);text-align:center;position:relative;overflow:hidden;padding-block:clamp(130px,14vw,210px)}
 .h-motto p.big{position:relative;font:300 clamp(40px,6.4vw,104px)/1.04 var(--serif);letter-spacing:-.02em;margin:0}
 .h-motto p.big span{display:block}
 .h-motto p.big span:nth-child(2){font-style:italic;color:var(--puder)}

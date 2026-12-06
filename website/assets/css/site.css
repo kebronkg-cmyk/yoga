@@ -67,10 +67,12 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:300;line-height:1.04;letter-spa
 .link:hover{background-size:0 1px;background-position:100% 100%}
 
 /* Navigation */
-.nav{position:fixed;inset:0 0 auto 0;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:background .5s var(--ease),box-shadow .5s var(--ease)}
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;isolation:isolate;padding-top:env(safe-area-inset-top,0px);transition:background .5s var(--ease),box-shadow .5s var(--ease)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h);gap:20px}
-.nav.scrolled{background:color-mix(in srgb,var(--creme) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:color-mix(in srgb,var(--creme) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);transition:opacity .5s var(--ease);pointer-events:none}
+.nav.scrolled::before{opacity:1}
+.menu-open .nav::before{opacity:0}
+.brand{position:relative;z-index:2;display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
 .brand-mark{width:44px;height:32px;position:relative;flex:none}
 .brand-name{font:400 22px/1 var(--serif);letter-spacing:.01em;white-space:nowrap}
 .nav-links{display:flex;gap:clamp(18px,2.4vw,36px);list-style:none;margin:0;padding:0;font-size:16px}
