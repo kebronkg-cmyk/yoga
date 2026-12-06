@@ -5,6 +5,8 @@
   'use strict';
   var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var IMG = (document.documentElement.getAttribute('data-assets') || 'assets/') + 'img/';
+  /* Farbvariante je Seite, z. B. <html data-wings="-bunt"> auf der Kinderseite */
+  var SET = document.documentElement.getAttribute('data-wings') || '';
   var all = [];
   var running = false;
   var last = 0;
@@ -20,8 +22,8 @@
   function build(el) {
     if (!el.querySelector('.wing')) {
       el.innerHTML = '<div class="bf-tilt">' +
-        '<img class="wing l" src="' + IMG + 'fluegel-links.webp" alt="" draggable="false">' +
-        '<img class="wing r" src="' + IMG + 'fluegel-rechts.webp" alt="" draggable="false">' +
+        '<img class="wing l" src="' + IMG + 'fluegel-links' + SET + '.webp" alt="" draggable="false">' +
+        '<img class="wing r" src="' + IMG + 'fluegel-rechts' + SET + '.webp" alt="" draggable="false">' +
         '</div>' + (el.hasAttribute('data-shadow') ? '<span class="bf-shadow" aria-hidden="true"></span>' : '');
     }
     return el;

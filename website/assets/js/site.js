@@ -144,24 +144,36 @@
     }
   }
 
-  /* Kursreise: kleiner Schmetterling folgt dem Pfad */
+  /* Kursreise: kleiner Schmetterling folgt dem Pfad und landet am Ende auf der Blume */
   var journey = $('.journey');
   if (journey && window.Butterfly) {
     var svg = $('svg.journey-path', journey);
     var path = svg && $('path', svg);
     var jb = $('.journey-bf', journey);
     var jB = jb ? new Butterfly(jb, 'glide') : null;
-    var stops = $$('.journey li', journey);
+    var ol = $('ol', journey);
+    var stops = $$('li', ol);
+    var flower = $('.journey-flower', journey);
+    var landY = 0;
     var drawPath = function () {
-      var r = journey.getBoundingClientRect();
-      var W = 60, H = Math.max(10, $('.journey ol', journey).offsetHeight);
+      var W = svg.getBoundingClientRect().width || 60, H = Math.max(10, ol.offsetHeight);
+      var cx = W / 2, sw = W * 0.4;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       svg.style.height = H + 'px';
-      var dStr = 'M30 0';
-      var segs = stops.length;
-      for (var i = 1; i <= segs; i++) {
-        var y = H * i / segs, ym = H * (i - 0.5) / segs;
-        dStr += ' Q ' + (i % 2 ? 54 : 6) + ' ' + ym.toFixed(1) + ' 30 ' + y.toFixed(1);
+      var dStr = 'M' + cx + ' 0';
+      for (var i = 1; i <= stops.length; i++) {
+        var y = H * i / stops.length, ym = H * (i - 0.5) / stops.length;
+        dStr += ' Q ' + (cx + (i % 2 ? sw : -sw)).toFixed(1) + ' ' + ym.toFixed(1) + ' ' + cx + ' ' + y.toFixed(1);
+      }
+      landY = H;
+      if (flower && flower.complete !== false) {
+        var sr = svg.getBoundingClientRect(), fr = flower.getBoundingClientRect();
+        if (fr.height > 0) {
+          /* Landepunkt: oberer Rand der Blüte, auf der Faltlinie */
+          var fx = fr.left - sr.left + fr.width * 0.5, fy = fr.top - sr.top + fr.height * 0.13;
+          dStr += ' C ' + cx + ' ' + (H + 70).toFixed(1) + ' ' + (fx - fr.width * 0.55).toFixed(1) + ' ' + (fy - 90).toFixed(1) + ' ' + fx.toFixed(1) + ' ' + fy.toFixed(1);
+          landY = fy;
+        }
       }
       path.setAttribute('d', dStr);
       journey._len = path.getTotalLength();
@@ -170,27 +182,39 @@
     var lastP = 0;
     var moveBf = function () {
       if (!journey._len) return;
-      var r = $('.journey ol', journey).getBoundingClientRect();
       var vh = window.innerHeight;
-      var p = Math.min(1, Math.max(0, (vh * 0.55 - r.top) / r.height));
+      var sr = svg.getBoundingClientRect();
+      var p = Math.min(1, Math.max(0, (vh * 0.6 - sr.top) / landY));
       path.style.strokeDashoffset = (journey._len * (1 - p)).toFixed(1);
+      var or = ol.getBoundingClientRect();
+      var pl = (vh * 0.6 - or.top) / or.height;
+      stops.forEach(function (li, i) { li.classList.toggle('lit', pl >= (i + 0.15) / stops.length); });
+      var landed = p > 0.995;
+      journey.classList.toggle('landed', landed);
       if (!jb) return;
-      var pt = path.getPointAtLength(journey._len * p);
-      var pt2 = path.getPointAtLength(Math.min(journey._len, journey._len * p + 2));
-      var ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI - 90;
-      jb.style.transform = 'translate(' + (pt.x - jb.offsetWidth / 2).toFixed(1) + 'px,' + (pt.y - jb.offsetHeight / 2).toFixed(1) + 'px) rotate(' + (ang * 0.35).toFixed(1) + 'deg)';
-      stops.forEach(function (li, i) { li.classList.toggle('lit', p >= (i + 0.15) / stops.length); });
-      if (jB && Math.abs(p - lastP) > 0.0005 && p > 0 && p < 1) {
-        jB.set('flutter');
-        clearTimeout(journey._rest);
-        journey._rest = setTimeout(function () { jB.set('rest'); }, 240);
+      var L = journey._len * p;
+      var pt = path.getPointAtLength(L);
+      var pt2 = path.getPointAtLength(Math.min(journey._len, L + 2));
+      var ang = landed ? 0 : Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI - 90;
+      var k = Math.min(1, Math.max(0, (p - 0.88) / 0.12));
+      var s = 1 + 0.9 * k * k * (3 - 2 * k);
+      jb.style.transform = 'translate(' + (pt.x - jb.offsetWidth / 2).toFixed(1) + 'px,' + (pt.y - jb.offsetHeight / 2).toFixed(1) + 'px) rotate(' + (ang * 0.35 * (1 - k)).toFixed(1) + 'deg) scale(' + s.toFixed(3) + ')';
+      if (jB) {
+        if (landed) { clearTimeout(journey._rest); jB.set('rest'); }
+        else if (Math.abs(p - lastP) > 0.0005 && p > 0) {
+          jB.set('flutter');
+          clearTimeout(journey._rest);
+          journey._rest = setTimeout(function () { jB.set(p > 0.97 ? 'rest' : 'glide'); }, 260);
+        }
       }
       lastP = p;
     };
-    drawPath(); moveBf();
-    window.addEventListener('resize', function () { drawPath(); moveBf(); });
+    var redraw = function () { drawPath(); moveBf(); };
+    redraw();
+    window.addEventListener('resize', redraw);
     window.addEventListener('scroll', moveBf, { passive: true });
-    if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { drawPath(); moveBf(); });
+    if (flower) flower.addEventListener('load', redraw);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(redraw);
   }
 
   /* Karussell (Merksätze) */
