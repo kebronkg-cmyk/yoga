@@ -41,16 +41,23 @@
 @media(max-width:480px){.h-stats{grid-template-columns:1fr}.h-stats div,.h-stats div+div{padding:14px 0;border-left:0;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:16px}.h-stats b{font-size:44px;min-width:2.6em}.h-stats span{margin:0}}
 
 /* Zwei Welten: Yoga als Bild, Resilienz auf Petrol mit dem Aquarell-Falter */
-.h-worlds{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.world{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:680px;overflow:hidden;text-decoration:none;color:var(--creme);isolation:isolate}
+.h-worlds-band{padding:0}
+.h-worlds{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.world{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(640px,92svh,920px);overflow:hidden;text-decoration:none;color:var(--creme);isolation:isolate}
 .world-body{position:relative;z-index:1;padding:clamp(28px,4vw,56px);display:flex;flex-direction:column}
 .world-yoga{background:var(--wald)}
-.world-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%;z-index:-1;transform:scale(1.04);transition:transform 1.6s var(--ease)}
+.world-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 24%;z-index:-1;transform:scale(1.04);transition:transform 1.6s var(--ease)}
 .world-yoga::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(18,28,23,0) 25%,rgba(18,28,23,.82))}
 .world:hover .world-img{transform:scale(1)}
-.world-res{background:var(--petrol)}
-.world-res .art{position:absolute;left:50%;top:clamp(40px,8%,80px);transform:translateX(-50%)}
-.world-res .bf{--bf-w:min(30vw,340px)}
+/* Resilienz: hell und sonnig, ihr gelb-oranger Aquarell-Falter – greift Orange und Grün aus dem Yoga-Foto auf */
+.world-res{background:linear-gradient(165deg,#FFF8EE 0%,#FBEFDC 55%,#F6E3CB 100%);color:var(--ink)}
+.world-falter{position:absolute;left:50%;top:clamp(24px,6%,70px);width:min(72%,540px);max-width:none;opacity:.92;transform:translateX(-50%);mix-blend-mode:multiply;z-index:0;pointer-events:none;animation:falter-schweben 9s ease-in-out infinite}
+@keyframes falter-schweben{0%,100%{transform:translateX(-50%) translateY(0) rotate(-1.5deg)}50%{transform:translateX(-50%) translateY(-12px) rotate(1.5deg)}}
+.world.world-res ul{border-top-color:color-mix(in srgb,var(--ink) 22%,transparent)}
+.world.world-res li{border-bottom-color:color-mix(in srgb,var(--ink) 22%,transparent)}
+.world.world-res .btn{border-color:var(--ink);color:var(--ink)}
+.world.world-res:hover .btn{background:var(--ink);color:var(--creme)}
+.world-res h3 em,.world-res .kicker{color:var(--koralle-text);opacity:1}
 .world .kicker{margin-bottom:10px;color:inherit;opacity:.85}
 .world h3{font-size:clamp(52px,5.4vw,84px);margin-bottom:14px}
 .world p{opacity:.88;max-width:40ch}
@@ -58,7 +65,8 @@
 .world li{padding:11px 0;border-bottom:1px solid rgba(250,249,246,.3);font:400 20px/1.3 var(--serif)}
 .world .btn{align-self:flex-start;border-color:var(--creme);color:var(--creme)}
 .world:hover .btn{background:var(--creme);color:var(--ink)}
-@media(max-width:860px){.h-worlds{grid-template-columns:1fr}.world{min-height:600px}.world-res .bf{--bf-w:min(60vw,280px)}}
+@media(max-width:860px){.h-worlds{grid-template-columns:1fr}.world{min-height:600px}.world-falter{width:min(88%,420px)}}
+@media(prefers-reduced-motion:reduce){.world-falter{animation:none}}
 
 /* Leitsatz */
 .h-motto{background:url(../img/wc/wc-band-yoga.webp) center/cover no-repeat;color:var(--creme);text-align:center;position:relative;overflow:hidden;padding-block:clamp(130px,14vw,210px)}
@@ -72,4 +80,8 @@
 .h-about h2{font-size:clamp(48px,6vw,92px);line-height:.95}
 .h-about .roles{display:flex;flex-wrap:wrap;gap:0;list-style:none;padding:0;margin:26px 0 30px;border-top:1px solid var(--line);flex-direction:column}
 .h-about .roles li{padding:12px 0;border-bottom:1px solid var(--line);font:400 22px/1.25 var(--serif)}
-@media(max-width:860px){.h-about{grid-template-columns:1fr}}
+.h-about{align-items:center}
+.h-about-me{display:flex;flex-direction:column}
+.h-portrait{width:min(100%,430px);height:auto;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 96%);mask-image:linear-gradient(180deg,#000 62%,transparent 96%);margin-bottom:-70px}
+.h-about-me .kicker{position:relative}
+@media(max-width:860px){.h-about{grid-template-columns:1fr}.h-portrait{width:min(86%,380px);margin-bottom:-56px}}
