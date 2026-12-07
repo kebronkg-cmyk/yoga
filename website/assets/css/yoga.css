@@ -35,39 +35,33 @@
 @media(max-width:820px){.y-lead-grid{grid-template-columns:1fr}}
 
 /* Zitat */
-.y-quote{text-align:center}
+.y-quote{text-align:center;position:relative;overflow:hidden;isolation:isolate;padding-block:clamp(120px,13vw,200px)}
+.y-quote-wash{position:absolute;left:50%;top:50%;width:max(1500px,118vw);max-width:none;height:auto;transform:translate(-50%,-50%);z-index:-1;opacity:.9;pointer-events:none}
+.y-quote .wrap{position:relative}
 .y-quote blockquote{margin:0 auto;max-width:22ch;font:300 clamp(36px,4.8vw,72px)/1.12 var(--serif);letter-spacing:-.015em}
 .y-quote blockquote em{font-style:italic;color:var(--oliv-tief)}
 .y-quote cite{display:block;margin-top:28px;font:400 15px/1.4 var(--sans);font-style:normal;color:var(--ink-soft)}
-.y-quote .la{width:72px;margin:0 auto 34px;color:var(--oliv)}
+
 
 /* Atem */
-.breath-band{background:url(../img/wc/wc-paper.webp) center/cover no-repeat;color:var(--ink);position:relative;overflow:hidden;padding-block:clamp(120px,13vw,190px)}
+.breath-band{background:var(--creme);color:var(--ink);position:relative;overflow:hidden}
 .breath-grid{position:relative;display:grid;grid-template-columns:1fr minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center}
 .breath-band h2{font-size:clamp(48px,6.4vw,96px);margin-bottom:24px}
 .breath-band h2 em{font-style:italic;color:var(--oliv-tief)}
 .breath-band p{max-width:40ch;color:var(--ink-soft)}
-.breath{position:relative;display:grid;place-items:center;aspect-ratio:1;width:min(100%,500px);justify-self:center;isolation:isolate}
-.breath-ring{position:absolute;inset:2%;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
-.breath-orb{position:absolute;inset:-6%;background:url(../img/wc/bloom-1.webp) center/contain no-repeat;mix-blend-mode:multiply;transform:scale(.5) rotate(0deg);transition:transform var(--dur,4000ms) cubic-bezier(.45,.05,.4,1)}
-.breath-orb.o2{background-image:url(../img/wc/bloom-2.webp);inset:4%;opacity:.9;transform:scale(.42) rotate(40deg)}
-.breath[data-phase=rest] .breath-orb{animation:orb-idle 7s ease-in-out infinite}
-.breath[data-phase=rest] .breath-orb.o2{animation-name:orb-idle2;animation-delay:-3.5s}
-@keyframes orb-idle{0%,100%{transform:scale(.5) rotate(0deg)}50%{transform:scale(.56) rotate(6deg)}}
-@keyframes orb-idle2{0%,100%{transform:scale(.42) rotate(40deg)}50%{transform:scale(.48) rotate(32deg)}}
-.breath[data-phase=in] .breath-orb,.breath[data-phase=hold] .breath-orb{transform:scale(1) rotate(14deg)}
-.breath[data-phase=in] .breath-orb.o2,.breath[data-phase=hold] .breath-orb.o2{transform:scale(.86) rotate(-10deg)}
-.breath[data-phase=out] .breath-orb{transform:scale(.5) rotate(0deg)}
-.breath[data-phase=out] .breath-orb.o2{transform:scale(.42) rotate(40deg)}
-.breath .la{position:absolute;left:50%;top:31%;width:24%;transform:translateX(-50%);color:var(--ink);z-index:1}
-.breath .la-w{transition:transform var(--dur,4000ms) cubic-bezier(.45,.05,.4,1);transform:scaleX(.55)}
-.breath[data-phase=in] .la-w,.breath[data-phase=hold] .la-w{transform:scaleX(1)}
-.breath-label{position:absolute;top:54%;left:20%;right:20%;margin:0;text-align:center;font:italic 400 clamp(19px,1.8vw,26px)/1.15 var(--serif);color:var(--ink);z-index:1}
-.breath-btn{position:absolute;bottom:-4px;left:50%;transform:translate(-50%,50%);z-index:1;background:var(--ink);border-color:var(--ink);color:var(--creme)}
+/* Die Blüte atmet: öffnet sich beim Einatmen, ruht beim Halten, schließt sich beim Ausatmen */
+.breath{position:relative;display:flex;flex-direction:column;align-items:center;width:min(100%,520px);justify-self:center}
+.breath-bloom{width:100%;height:auto;transform:scale(.62) rotate(-6deg);transition:transform var(--dur,4000ms) cubic-bezier(.45,.05,.4,1),filter var(--dur,4000ms) ease;filter:saturate(.85);will-change:transform}
+.breath[data-phase=rest] .breath-bloom.open{animation:bloom-idle 8s ease-in-out infinite}
+@keyframes bloom-idle{0%,100%{transform:scale(.62) rotate(-6deg)}50%{transform:scale(.68) rotate(-3deg)}}
+.breath[data-phase=in] .breath-bloom,.breath[data-phase=hold] .breath-bloom{transform:scale(1) rotate(0deg);filter:saturate(1.05)}
+.breath[data-phase=out] .breath-bloom{transform:scale(.62) rotate(-6deg)}
+.breath-label{position:relative;z-index:1;margin:0 0 18px;min-height:1.3em;text-align:center;font:italic 400 clamp(22px,2vw,28px)/1.2 var(--serif);color:var(--ink)}
+.breath-btn{background:var(--ink);border-color:var(--ink);color:var(--creme)}
 .breath-btn:hover{background:var(--creme);color:var(--ink)}
 .breath-steps{display:flex;gap:28px;margin-top:34px;padding:0;list-style:none;font-size:15px;color:var(--ink-soft)}
 .breath-steps b{display:block;font:300 34px/1 var(--serif)}
-@media(max-width:820px){.breath-grid{grid-template-columns:1fr}.breath{width:min(86vw,400px);margin-bottom:28px}}
+@media(max-width:820px){.breath-grid{grid-template-columns:1fr}.breath{width:min(92vw,420px)}}
 
 /* Angebot */
 .y-offer-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,100px);align-items:end;margin-bottom:clamp(40px,5vw,72px)}
@@ -132,6 +126,6 @@
 @media(max-width:820px){.y-bridge{grid-template-columns:1fr}.y-bridge .bf{--bf-w:96px}}
 
 @media (prefers-reduced-motion:reduce){
-  .breath[data-phase=rest] .breath-orb{animation:none}
-  .breath-orb,.breath .la-w{transition:none}
+  .breath-bloom{animation:none!important}
 }
+.js .breath-bloom{transition:clip-path 2s cubic-bezier(.65,0,.25,1),opacity 1.2s var(--ease),transform var(--dur,4000ms) cubic-bezier(.45,.05,.4,1),filter var(--dur,4000ms) ease}

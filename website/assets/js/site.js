@@ -33,6 +33,23 @@
     rv.forEach(function (el) { rio.observe(el); });
   } else rv.forEach(function (el) { el.classList.add('in'); });
 
+  /* Entfalten: Aquarelle öffnen sich an ihrer Faltlinie, sobald sie ins Bild kommen */
+  var uf = $$('.unfold');
+  if ('IntersectionObserver' in window && !RM) {
+    var uio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target._unfold.forEach(function (el) { el.classList.add('open'); });
+        uio.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -18% 0px', threshold: 0 });
+    uf.forEach(function (el) {
+      var host = el.parentNode;
+      (host._unfold = host._unfold || []).push(el);
+      if (host._unfold.length === 1) uio.observe(host);
+    });
+  } else uf.forEach(function (el) { el.classList.add('open'); });
+
   /* Schmetterlinge */
   if (window.Butterfly) {
     var navBf = $('.brand-mark .bf');
@@ -154,6 +171,18 @@
     var ol = $('ol', journey);
     var stops = $$('li', ol);
     var flower = $('.journey-flower', journey);
+    /* Die Reise durch die Farben: Koralle, Lachs, Gelb, Salbei */
+    var NS = 'http://www.w3.org/2000/svg', grad = null;
+    if (svg && path) {
+      var defs = d.createElementNS(NS, 'defs'); grad = d.createElementNS(NS, 'linearGradient');
+      grad.setAttribute('id', 'jgrad'); grad.setAttribute('gradientUnits', 'userSpaceOnUse');
+      grad.setAttribute('x1', 0); grad.setAttribute('x2', 0); grad.setAttribute('y1', 0); grad.setAttribute('y2', 1000);
+      [['0', '#E97868'], ['.4', '#ECA08F'], ['.72', '#EBCB78'], ['1', '#93A691']].forEach(function (st) {
+        var e = d.createElementNS(NS, 'stop'); e.setAttribute('offset', st[0]); e.setAttribute('stop-color', st[1]); grad.appendChild(e);
+      });
+      defs.appendChild(grad); svg.insertBefore(defs, svg.firstChild);
+      path.style.stroke = 'url(#jgrad)';
+    }
     var landY = 0;
     var drawPath = function () {
       var W = svg.getBoundingClientRect().width || 60, H = Math.max(10, ol.offsetHeight);
@@ -176,6 +205,7 @@
         }
       }
       path.setAttribute('d', dStr);
+      if (grad) grad.setAttribute('y2', Math.max(landY, H));
       journey._len = path.getTotalLength();
       path.style.strokeDasharray = journey._len;
     };
@@ -240,9 +270,12 @@
     var btn = $('.breath-btn', breath);
     var timer = null, on = false;
     var cycle = [['Einatmen', 4000, 'in'], ['Halten', 2000, 'hold'], ['Ausatmen', 6000, 'out']];
+    var tick = null;
     var run = function (i) {
-      var c = cycle[i % cycle.length];
-      label.textContent = c[0];
+      var c = cycle[i % cycle.length], n = c[1] / 1000;
+      clearInterval(tick);
+      label.textContent = c[0] + ' · ' + n;
+      tick = setInterval(function () { n--; if (n > 0) label.textContent = c[0] + ' · ' + n; }, 1000);
       breath.setAttribute('data-phase', c[2]);
       breath.style.setProperty('--dur', c[1] + 'ms');
       timer = setTimeout(function () { run(i + 1); }, c[1]);
@@ -251,7 +284,7 @@
       on = !on;
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       btn.textContent = on ? 'Pause' : 'Atme mit mir';
-      clearTimeout(timer);
+      clearTimeout(timer); clearInterval(tick);
       if (on) run(0); else { breath.setAttribute('data-phase', 'rest'); label.textContent = 'Bereit, wenn du es bist'; }
     });
   }

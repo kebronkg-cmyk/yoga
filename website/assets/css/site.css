@@ -139,6 +139,10 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:300;line-height:1.04;letter-spa
 /* Reveal */
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
+/* Entfalten: gespiegelte Aquarelle öffnen sich an ihrer Faltlinie – wie das Papier, auf dem sie entstanden sind */
+.js .unfold{clip-path:inset(-2% 50% -2% 50%);opacity:.3;transition:clip-path 2s cubic-bezier(.65,0,.25,1),opacity 1.2s var(--ease)}
+.js .unfold-y{clip-path:inset(50% -2% 50% -2%)}
+.js .unfold.open{clip-path:inset(-2% -2% -2% -2%);opacity:1}
 .js .rv.d1{transition-delay:.12s}.js .rv.d2{transition-delay:.24s}.js .rv.d3{transition-delay:.36s}
 
 /* Aquarell-Flecken (statisch weich, nur transform animiert) */
@@ -182,6 +186,8 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:300;line-height:1.04;letter-spa
   html{scroll-behavior:auto}
   .blob{animation:none}
   .js .rv{opacity:1;transform:none;transition:none}
+  .js .unfold{clip-path:none;opacity:1;transition:none}
+  .r-paint-img{animation:none;-webkit-mask-image:none;mask-image:none}
   .js .la.draw path{stroke-dashoffset:0;animation:none}
   .js .la.draw .spot,.js .la.draw circle{opacity:.7;animation:none}
   .la.breathe .la-w{animation:none}
