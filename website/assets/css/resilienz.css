@@ -30,31 +30,37 @@
   .r-hero .lede{margin-bottom:28px}
 }
 
-/* Intro: Leitsatz, darunter die gespiegelte Landschaft, die sich am Horizont entfaltet */
-.r-intro{padding-top:clamp(90px,10vw,160px);overflow:hidden}
-.r-intro-text{text-align:center;max-width:980px}
-.r-intro h2{font-size:clamp(38px,4.6vw,70px);line-height:1.04;max-width:18ch;margin:0 auto 26px}
-.r-intro .lede{max-width:52ch;margin:0 auto}
-.r-land{display:flex;justify-content:center;margin-top:clamp(24px,4vw,64px)}
-.r-land img{flex:none;width:min(1500px,100vw);max-width:none;height:auto}
-@media(max-width:820px){.r-land img{width:175vw}.r-intro h2{font-size:clamp(32px,8.6vw,44px)}}
-
-/* Sechs Bereiche als Farbkarte: jedes Feld eine eigene Lavur */
-.areas-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px;flex-wrap:wrap}
-.areas-head h2{font-size:clamp(44px,5.6vw,84px);max-width:12ch}
-.areas-head p{max-width:38ch;margin:0;color:var(--ink-soft)}
-.palette{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(20px,2.6vw,40px)}
-.chip{min-width:0}
-.chip-wash{display:block;aspect-ratio:480/300;background:center/100% 100% no-repeat;margin:0 0 18px -2%;width:104%;transition:transform 1.4s var(--ease)}
-.chip:hover .chip-wash{transform:rotate(-1deg) scale(1.02)}
-.chip h3{font-size:clamp(26px,2.3vw,34px);margin:0 0 8px}
-.chip p{margin:0;color:var(--ink-soft);max-width:34ch}
+/* Intro + sechs Bereiche: ein Abschnitt, die Landschaft liegt randlos dahinter.
+   Oben der Himmel hinter dem Leitsatz, in der Mitte der Horizont frei, unten die Spiegelung hinter den Bereichen. */
+.r-world{--w:max(140vw,1800px);--lh:calc(var(--w) * .5263);position:relative;overflow:hidden;isolation:isolate;
+  padding-block:clamp(90px,9vw,140px) clamp(80px,8vw,130px);
+  background:linear-gradient(180deg,var(--creme) 0%,#FBEADF 14%,#FAEBDC 46%,#F8EDDC 70%,#FBF3EA 92%,var(--creme) 100%)}
+.rw-top{text-align:center;max-width:980px;position:relative}
+.rw-top h2{font-size:clamp(38px,4.6vw,70px);line-height:1.04;max-width:18ch;margin:0 auto 24px;color:var(--ink)}
+.rw-top .lede{max-width:50ch;margin:0 auto;color:var(--ink)}
+.rw-horizon{position:relative;height:calc(var(--lh) * .30);margin-top:clamp(36px,4.5vw,70px);z-index:-1}
+.rw-land{position:absolute;left:50%;top:calc(var(--lh) * -.25);width:var(--w);max-width:none;height:auto;transform:translateX(-50%);pointer-events:none}
+.rw-areas{position:relative;margin-top:clamp(10px,2vw,30px)}
+.areas-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:clamp(36px,4vw,56px);flex-wrap:wrap}
+.areas-head h2{font-size:clamp(44px,5.6vw,84px);max-width:12ch;color:var(--ink)}
+.areas-head p{max-width:38ch;margin:0;color:var(--ink)}
+.r-world .areas-head>*{position:relative}
+.r-world .areas-head>*::before,.area::before{content:"";position:absolute;inset:-22% -10%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(253,248,241,.94),rgba(253,248,241,.78) 55%,rgba(253,248,241,0));filter:blur(4px)}
+.areas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,4.4vw,64px) clamp(24px,3vw,48px)}
+.area{position:relative;isolation:isolate;min-width:0;padding-top:16px}
+.area::after{content:"";position:absolute;left:0;top:0;width:44px;height:3px;border-radius:2px;background:var(--c)}
+.area h3{font-size:clamp(28px,2.5vw,38px);margin:0 0 8px;color:var(--c)}
+.area p{margin:0;color:var(--ink);max-width:32ch}
 @media(max-width:820px){
-  .areas-head{margin-bottom:30px}
-  .palette{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
-  .chip-wash{aspect-ratio:2/1;margin-bottom:12px}
-  .chip h3{font-size:22px;line-height:1.1;margin-bottom:6px}
-  .chip p{font-size:14.5px;line-height:1.45}
+  .r-world{--w:250vw;padding-block:72px 64px}
+  .rw-top h2{font-size:clamp(32px,8.6vw,44px)}
+  .rw-horizon{height:calc(var(--lh) * .34);margin-top:44px}
+  .rw-land{top:calc(var(--lh) * -.27)}
+  .areas-head{margin-bottom:28px}
+  .areas{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}
+  .area h3{font-size:23px;line-height:1.1;margin-bottom:6px}
+  .area p{font-size:14.5px;line-height:1.45}
 }
 
 /* Erleben-Band */

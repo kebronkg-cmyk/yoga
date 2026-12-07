@@ -6,10 +6,9 @@
 /* Hero: randloses Foto */
 .y-hero picture{display:contents}
 .y-hero{position:relative;height:max(100svh,620px);overflow:hidden;color:var(--creme);display:flex;align-items:flex-end;isolation:isolate;background:var(--wald)}
-.y-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%;z-index:-2;animation:y-settle 7s cubic-bezier(.2,.6,.2,1) both}
-@keyframes y-settle{from{transform:scale(1.09)}to{transform:scale(1)}}
+.y-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0% 30%;z-index:-2;animation:y-settle 3.2s cubic-bezier(.2,.6,.2,1) both}
+@keyframes y-settle{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:scale(1)}}
 .y-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,32,25,.78),rgba(20,32,25,.42) 42%,rgba(20,32,25,0) 68%),linear-gradient(0deg,rgba(20,32,25,.55),rgba(20,32,25,0) 45%),linear-gradient(180deg,rgba(20,32,25,.35),rgba(20,32,25,0) 22%)}
-.y-hero-la{position:absolute;left:34%;top:16%;width:min(20vw,260px);color:var(--creme);opacity:.9}
 .y-hero-inner{width:100%;padding-bottom:clamp(40px,9vh,96px)}
 .y-hero .kicker{color:rgba(250,249,246,.85)}
 .y-title{font:300 clamp(120px,20vw,290px)/.8 var(--serif);letter-spacing:-.045em;margin:0 0 .3em -.05em}
@@ -19,9 +18,8 @@
 .y-hero .btn:hover,.y-hero .btn.solid{background:var(--creme);color:var(--ink)}
 .y-hero .btn.solid:hover{background:transparent;color:var(--creme)}
 @media(max-width:820px){
-  .y-hero-img{object-position:50% 18%}
+  .y-hero-img{object-position:42% 12%}
   .y-hero::before{background:linear-gradient(0deg,rgba(20,32,25,.86),rgba(20,32,25,.35) 55%,rgba(20,32,25,.1)),linear-gradient(180deg,rgba(20,32,25,.4),rgba(20,32,25,0) 25%)}
-  .y-hero-la{left:8%;top:18%;width:34vw}
   .y-title{font-size:clamp(100px,32vw,170px)}
 }
 
@@ -126,6 +124,6 @@
 @media(max-width:820px){.y-bridge{grid-template-columns:1fr}.y-bridge .bf{--bf-w:96px}}
 
 @media (prefers-reduced-motion:reduce){
-  .breath-bloom{animation:none!important}
+  .breath-bloom,.y-hero-img{animation:none!important}
 }
 .js .breath-bloom{transition:clip-path 2s cubic-bezier(.65,0,.25,1),opacity 1.2s var(--ease),transform var(--dur,4000ms) cubic-bezier(.45,.05,.4,1),filter var(--dur,4000ms) ease}
