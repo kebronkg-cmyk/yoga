@@ -15,29 +15,37 @@
              radial-gradient(ellipse 26% 40% at 70% 74%,rgba(169,185,165,.42),transparent 72%),
              radial-gradient(ellipse 60% 34% at 50% 80%,rgba(241,228,212,.9),transparent 75%)}
 .sm-scene img{position:absolute;width:auto;max-width:none;pointer-events:none}
-.sm-zopf{left:20%;bottom:8%;height:60%;z-index:1;transform:translateY(calc(var(--g,0) * -1.5%))}
-.sm-gruppe{left:62%;bottom:10%;height:64%;z-index:1;opacity:calc(1 - var(--g,0) * .66);transform:translateX(calc(var(--g,0) * 9%));filter:saturate(calc(1 - var(--g,0) * .55))}
-.sm-hero{position:absolute;bottom:5%;left:-30%;height:72%;aspect-ratio:510/1000;z-index:2;transform:translateY(calc(var(--hb,0) * -1%)) rotate(calc(var(--hr,0) * 1deg));transform-origin:50% 100%}
+.sm-zopf{left:20%;bottom:13%;height:54%;z-index:1;transform:translateY(calc(var(--g,0) * -1.5%))}
+.sm-gruppe{left:62%;bottom:14%;height:60%;z-index:1;opacity:calc(1 - var(--g,0) * .66);transform:translateX(calc(var(--g,0) * 9%));filter:saturate(calc(1 - var(--g,0) * .55))}
+.sm-hero{position:absolute;bottom:5%;left:-30%;height:72%;aspect-ratio:510/1000;z-index:2}
 .sm-hero img{bottom:0;left:0;height:100%;transition:opacity .5s ease}
 .sm-hero .stop{opacity:0}
+.sm-hero .walk{transition:opacity .5s ease}
 .sm-hero.arrived .walk{opacity:0}
 .sm-hero.arrived .stop{opacity:1}
+/* Gehen: Körper + zwei Beine, die sich gegenläufig um die Hüfte drehen (Werte aus story.js) */
+.sm-hero .rig{position:absolute;inset:0;transform:translateY(calc(var(--bob,0) * 1% - 2%))}
+.sm-hero .rig img{position:absolute;bottom:auto;max-width:none}
+.sm-hero .rig .body{left:0;top:0;width:100%;height:100%}
+.sm-hero .rig .leg{left:32.745%;top:62.2%;width:38.824%;height:41%;transform-origin:36.87% 9.756%}
+.sm-hero .rig .leg-f{transform:rotate(calc(var(--lf,0) * 1deg))}
+.sm-hero .rig .leg-b{transform:rotate(calc(var(--lb,0) * 1deg));filter:brightness(.9) saturate(1.06)}
 
 @media(max-width:820px){
   .story-mut{height:230vh}
   .sm-copy{grid-template-columns:1fr;gap:6px}
   .sm-copy h2{font-size:clamp(26px,7vw,36px)}
   .sm-merk{justify-self:start;text-align:left;font-size:clamp(38px,11vw,56px);margin-top:4px}
-  .sm-scene{width:100%;flex:none;height:92vw;margin-top:4svh}
+  .sm-scene{width:100%;flex:none;height:min(112vw,calc(100svh - var(--nav-h) - 210px));min-height:88vw;margin-block:auto}
   .sm-merk{white-space:normal}
-  .sm-scene .sm-zopf{left:1%;height:auto;width:24vw;bottom:12%}
-  .sm-scene .sm-gruppe{left:57%;height:auto;width:42vw;bottom:13%}
-  .sm-hero{height:auto;width:30vw;bottom:10%}
+  .sm-scene .sm-zopf{left:0;height:auto;width:28vw;bottom:9%}
+  .sm-scene .sm-gruppe{left:57%;height:auto;width:50vw;bottom:10%}
+  .sm-hero{height:auto;width:35vw;bottom:5%}
 }
 
 /* ── Urkunde: das Kind hält das Blatt, man schreibt den Namen darauf ── */
 .story-cert{height:auto}
-.story-cert .cert-stage::after{display:none}
+.story-cert .cert-stage::after,.story-cert .cert-stage::before{display:none}
 .sc-kid::after{content:"";position:absolute;left:-40%;right:-20%;bottom:-3%;height:16%;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(232,213,193,.8),transparent 72%);z-index:-1}
 .story-cert .cert-stage{position:relative;height:auto;min-height:100svh;padding-block:calc(var(--nav-h) + 30px) 60px}
 .sc-hint{font-size:15px;color:var(--koralle-text)!important;margin-top:22px}
@@ -79,4 +87,84 @@
   .sm-merk,.sc-applaus,.sm-hero img{transition:none}
   .sc-sheet::after{animation:none}
   .sc-dialog[open]{animation:none}
+}
+
+/* ═══ Kapitel 1 · Hero: unser Kind steht klein am Fuß der Farbe ═══ */
+.r-kid{position:absolute;z-index:2;left:54%;bottom:5%;height:31%;aspect-ratio:369/1000;pointer-events:none}
+.r-kid img{display:block;height:100%;width:auto;transform-origin:50% 100%;animation:kid-breathe 5.5s ease-in-out infinite}
+.r-kid::after,.ground{content:"";position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(226,203,180,.75),rgba(226,203,180,0));z-index:-1}
+.r-kid::after{left:-70%;right:-70%;bottom:-5%;height:12%}
+@keyframes kid-breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.018)}}
+
+/* ═══ Kapitel 2 · Intro: Landschaft für sich, davor sitzt unser Kind allein ═══ */
+.r-intro{padding-top:clamp(90px,10vw,160px);overflow:hidden}
+.r-intro-text{text-align:center;max-width:980px}
+.r-intro h2{font-size:clamp(38px,4.6vw,70px);line-height:1.04;max-width:18ch;margin:0 auto 26px}
+.r-intro .lede{max-width:52ch;margin:0 auto}
+.r-land{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:clamp(24px,4vw,64px)}
+.r-land-img{flex:none;width:min(1500px,100vw);max-width:none;height:auto}
+.alone{position:relative;width:min(1100px,100%);height:clamp(200px,19vw,270px);margin-top:clamp(-30px,-2vw,-10px);pointer-events:none}
+.alone img{position:absolute;bottom:9%;width:auto;max-width:none}
+.alone-kid{left:14%;height:66%}
+.alone-group{left:62%;height:88%;--q2:clamp(0,(var(--p,0) - .42) / .34,1);transform:translateX(calc(var(--q2) * 34%));opacity:calc(1 - var(--q2) * .72);filter:saturate(calc(1 - var(--q2) * .5))}
+.ground.g1{left:8%;width:26%;bottom:2%;height:16%}
+.ground.g2{left:56%;width:34%;bottom:2%;height:16%;opacity:.7}
+
+/* ═══ Kapitel 3 · Bereiche: Merk-Kärtchen ═══ */
+.areas-sec{padding-top:clamp(60px,7vw,110px)}
+.areas-sec .areas-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:0}
+.areas-sec .areas-head h2{font-size:clamp(44px,5.6vw,84px);max-width:12ch;margin-bottom:18px}
+.areas-sec .areas-head p{max-width:38ch;margin:0;color:var(--ink-soft)}
+.balance{position:relative;aspect-ratio:2/1;width:100%;max-width:560px;justify-self:end;pointer-events:none}
+.balance-line{position:absolute;left:0;bottom:9%;width:44%;height:7%;overflow:visible}
+.balance-line path{fill:none;stroke:var(--koralle);stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.balance-kid{position:absolute;left:6%;bottom:calc(9% + 2px);height:74%;aspect-ratio:801/1000;transform-origin:56% 100%;transform:rotate(calc(var(--w,0) * 1deg))}
+.balance-kid img{display:block;height:100%;width:auto}
+.balance-help{position:absolute;left:35%;bottom:4%;height:90%;width:auto;max-width:none;--q2:clamp(0,(var(--p,0) - .22) / .36,1);transform:translateX(calc((1 - var(--q2)) * 70%));opacity:calc(.25 + var(--q2) * .75)}
+.ground.g3{left:30%;width:52%;bottom:0;height:12%}
+.cards{list-style:none;margin:clamp(34px,4vw,60px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,4.4vw,60px) clamp(24px,3vw,46px)}
+.card{position:relative;min-width:0;background:#FFFCF7;padding:38px clamp(22px,2.2vw,32px) 30px;box-shadow:0 1px 0 rgba(53,76,64,.05),0 22px 38px -26px rgba(53,76,64,.42);rotate:var(--r,0deg);transition:rotate .7s var(--ease),translate .7s var(--ease),box-shadow .7s var(--ease)}
+.card::before{content:"";position:absolute;top:-13px;left:50%;width:104px;height:27px;translate:-50% 0;rotate:calc(var(--r,0deg) * -2.2);background:color-mix(in srgb,var(--t) 80%,transparent);clip-path:polygon(2% 0,98% 0,100% 22%,97% 42%,100% 62%,97% 82%,100% 100%,2% 100%,0 80%,3% 60%,0 40%,3% 20%)}
+.card:hover{rotate:0deg;translate:0 -4px;box-shadow:0 1px 0 rgba(53,76,64,.05),0 30px 44px -26px rgba(53,76,64,.5)}
+.card-n{position:absolute;right:18px;top:6px;font:400 46px/1 var(--hand);color:var(--c);opacity:.85}
+.card h3{font-size:clamp(27px,2.4vw,36px);line-height:1.05;margin:0 0 10px;color:var(--c);padding-right:34px}
+.card p{margin:0;color:var(--ink)}
+
+/* ═══ Kapitel 4 · Erleben: Kinder rennen durchs Band ═══ */
+.runway{position:relative;height:clamp(150px,15vw,220px);margin-top:clamp(36px,4vw,64px);overflow:hidden;pointer-events:none}
+.runway img{position:absolute;bottom:2%;width:auto;max-width:none}
+.run-kid{height:82%;left:calc(var(--x,0) * 1%);transform:translateY(calc(var(--bob,0) * -9%)) rotate(calc(var(--bob,0) * 3deg - 1deg));transform-origin:50% 100%}
+.run-pair{height:78%;left:calc(var(--x,0) * 1% - 30%)}
+
+/* ═══ Kapitel 10 · Ziel: unser Kind von hinten, vor ihm der Kreis ═══ */
+.ziel{padding-block:clamp(110px,11vw,170px)}
+.together{position:absolute;right:0;top:50%;width:min(36vw,500px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none}
+.together img{position:absolute;width:auto;max-width:none}
+.together-ring{left:16%;top:4%;width:80%!important;height:auto;animation:ring-sway 7s ease-in-out infinite;transform-origin:50% 60%}
+.together-kid{left:2%;bottom:0;height:56%;--q2:clamp(0,(var(--p,0) - .25) / .4,1);transform:translate(calc(var(--q2) * 12%),calc((1 - var(--q2)) * 8%))}
+.together-bf{left:58%;top:-4%;width:20%!important;height:auto;animation:bf-float 6s ease-in-out infinite}
+.ground.g4{left:0;width:100%;bottom:-2%;height:20%}
+@keyframes ring-sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+@keyframes bf-float{0%,100%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(-10px,-14px) rotate(4deg)}}
+
+@media(max-width:820px){
+  .r-kid{left:6%;bottom:auto;top:calc(var(--hh) * .6);height:calc(var(--hh) * .36)}
+  .r-land-img{width:175vw}
+  .r-intro h2{font-size:clamp(32px,8.6vw,44px)}
+  .alone{height:44vw;margin-top:0}
+  .alone-kid{left:6%;height:62%}
+  .alone-group{left:54%;height:84%}
+  .areas-sec .areas-head{grid-template-columns:1fr}
+  .balance{justify-self:center;max-width:440px;margin-top:10px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 14px}
+  .card{padding:30px 14px 18px;rotate:calc(var(--r,0deg) * .6)}
+  .card::before{width:72px;height:22px;top:-11px}
+  .card-n{font-size:34px;right:10px;top:4px}
+  .card h3{font-size:21px;padding-right:20px;margin-bottom:6px}
+  .card p{font-size:14.5px;line-height:1.45}
+  .runway{height:120px}
+  .together{position:relative;right:auto;top:auto;transform:none;width:min(88vw,420px);margin:40px auto 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .r-kid img,.together-ring,.together-bf{animation:none}
 }
