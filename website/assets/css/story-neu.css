@@ -1,0 +1,128 @@
+/* Resilienz – neue Fassung: Schaukel, laufende Kinder, Mut in vier Takten */
+
+/* ── Gehende Figuren: Körper + zwei Beine, die sich gegenläufig um die Hüfte drehen (Werte aus story-neu.js) ── */
+.wk{position:absolute;pointer-events:none}
+.wk-rig{position:absolute;inset:0;transform:translateY(calc(var(--bob,0) * 1% + var(--off,0%) - var(--hop,0) * 1%))}
+.wk img{position:absolute;max-width:none;display:block}
+.wk .body{left:0;top:0;width:100%;height:100%}
+.wk .leg{left:var(--l);top:var(--t);width:var(--w);height:var(--h);transform-origin:var(--ox) var(--oy)}
+.wk .leg-f{transform:rotate(calc(var(--lf,0) * 1deg))}
+.wk .leg-b{transform:rotate(calc(var(--lb,0) * 1deg));filter:brightness(.9) saturate(1.06)}
+.wk.flip{scale:-1 1}
+
+/* ── Kapitel 1 · Anfang: ein winziger Falter sitzt auf seiner Schulter ── */
+.story-neu .r-bf{left:73%;top:29%;translate:calc(-50% + 1.1cqw) calc(-50% + .8cqw);rotate:-14deg} /* klein auf seiner rechten Schulter, leicht schräg – kein „Fliege am Kragen“ */
+.story-neu .r-bf .bf{--bf-w:20px}
+
+/* ── Kapitel 2 · Allein: zwei Schaukeln unter dem Baum, eine bleibt leer ── */
+.alone2{position:relative;margin-top:clamp(30px,5vw,80px)}
+.a2-view{position:relative;width:100%;overflow:hidden;padding-top:2%}
+.a2-stage{position:relative;width:min(1180px,100%);margin:0 auto;aspect-ratio:2000/1188}
+.a2-stage > img,.a2-stage > div,.a2-stage > span{position:absolute}
+.a2-baum{left:0;top:0;width:100%;height:auto;z-index:2}
+.a2-boden{left:-16%;width:132%;height:auto;bottom:-7%;z-index:0;opacity:.9}
+.alone2 .a2-stage{filter:saturate(.8)}
+.sw{transform-origin:50% 0;z-index:3;animation:sway 7s ease-in-out infinite}
+.sw img{position:absolute;left:0;bottom:0;width:100%;height:auto;max-width:none}
+.sw-held{left:51.95%;top:49.2%;width:11.1%;height:45.2%;--s:.7deg}
+.sw-leer{left:68.4%;top:47.1%;width:9.2%;height:38.8%;--s:1.8deg;animation-duration:5.2s;animation-delay:-1.4s}
+.sw-leer .rope{position:absolute;top:0;width:2px;bottom:52%;background:linear-gradient(90deg,#9c7f62,#b89a7c);border-radius:1px}
+.sw-leer .r1{left:12%}
+.sw-leer .r2{left:87.2%}
+@keyframes sway{0%,100%{rotate:calc(var(--s) * -1)}50%{rotate:var(--s)}}
+.leaf{width:2.6%;height:auto;z-index:3;opacity:0;animation:leaf-fall 14s linear infinite}
+.lf1{left:18%;top:14%}
+.lf2{left:34%;top:9%;animation-delay:-4.5s;animation-duration:16s}
+.lf3{left:42%;top:20%;animation-delay:-9s;animation-duration:12s}
+.lf4{left:26%;top:24%;animation-delay:-12s;animation-duration:18s}
+@keyframes leaf-fall{
+  0%{opacity:0;transform:translate(0,0) rotate(0)}
+  8%{opacity:.85}
+  50%{transform:translate(260%,1100%) rotate(140deg)}
+  88%{opacity:.75}
+  100%{opacity:0;transform:translate(120%,2300%) rotate(300deg)}
+}
+/* die Gruppe geht hinten vorbei: kleiner, weiter weg, hinter Baum und Schaukeln – sie bemerken ihn nicht */
+.a2-group{inset:0;z-index:1;filter:saturate(.85) opacity(.92)}
+.a2-group .wk{bottom:15%;height:26%}
+
+/* ── Kapitel 3 · Halt: das Lockenkind kommt herein und reicht die Hand ── */
+.story-neu .balance-help{transform:none;opacity:0;transition:opacity .45s ease}
+.story-neu .balance.arrived .balance-help{opacity:1}
+.help-walk{bottom:4%;height:88%;transition:opacity .45s ease}
+.balance.arrived .help-walk{opacity:0}
+
+/* ── Kapitel 4 · Mitmachen: vier Kinder in einer Reihe, er in der Mitte ── */
+.row4 .wk{bottom:2%;height:84%}
+
+/* ── Kapitel 6 · Mut in vier Takten ── */
+.story-neu .story-mut{height:400vh}
+.sm-scene .sm-boden{left:-14%;width:128%;height:auto;bottom:-10%;z-index:0;opacity:.92}
+.sm-group .wk{bottom:13%;height:58%;z-index:1}
+.sm-zopf2{position:absolute;left:20%;bottom:12%;height:54%;aspect-ratio:425/1000;z-index:2}
+.sm-scene .sm-zopf2 img{left:0;bottom:0;height:100%;transition:opacity .6s ease}
+.sm-scene .sm-zopf2 .z-up{left:-2%;height:104%;opacity:0}
+.story-mut.up .sm-zopf2 .z-shy{opacity:0}
+.story-mut.up .sm-zopf2 .z-up{opacity:1}
+.story-mut.go .sm-zopf2{opacity:0}
+.z-walk{bottom:12%;height:56%;z-index:2;opacity:0;transition:opacity .5s ease}
+.story-mut.go .z-walk{opacity:1}
+.sm-held2{position:absolute;bottom:5%;left:-30%;height:72%;aspect-ratio:510/1000;z-index:3}
+.sm-held2 .h-walk{inset:0;transition:opacity .45s ease}
+.sm-scene .sm-held2 .stop{left:0;bottom:0;height:100%;opacity:0;transition:opacity .45s ease}
+.sm-held2.arrived .h-walk{opacity:0}
+.sm-held2.arrived .stop{opacity:1}
+.sm-scene .sm-bf{width:20%;height:auto;left:24%;top:16%;opacity:0;transform:translate(260%,-380%) rotate(18deg) scale(1.6);transition:transform 1.6s cubic-bezier(.3,.7,.3,1),opacity .8s ease;z-index:4}
+.story-mut.perch .sm-bf{opacity:1;transform:none;animation:bf-perch 3.4s ease-in-out 1.6s infinite}
+.sm-held2.go .sm-bf{left:30%;top:20%}
+@keyframes bf-perch{0%,100%{rotate:0deg}50%{rotate:-6deg}}
+
+/* ── Kapitel 7 · Zusammen schaukeln: dieselben Schaukeln, jetzt hoch und im gleichen Takt ── */
+.swing2{padding-block:clamp(40px,6vw,90px) clamp(80px,9vw,140px);overflow:hidden}
+.s2-stage{filter:none}
+.s2-glow{inset:-12% -20% 10% -20%;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 46% 52% at 66% 30%,rgba(246,223,161,.5),transparent 70%),
+             radial-gradient(ellipse 34% 40% at 84% 40%,rgba(236,160,143,.22),transparent 72%)}
+.pend{z-index:2;transform-origin:var(--px,50%) 0;rotate:calc(var(--a,0) * 1deg)}
+.pend img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none}
+.p-held{left:42.1%;top:49.5%;width:20.8%;height:42.1%;--px:50%;z-index:3}
+.p-zopf{left:67.1%;top:47.3%;width:19.2%;height:42.1%;--px:46.3%}
+.s2-say{margin-top:clamp(18px,2.4vw,34px);font-size:clamp(22px,2vw,30px);color:var(--koralle-text)}
+
+/* ── Kapitel 9 · Der Kreis mit sechs Kindern ── */
+.story-neu .together-ring{left:2%;top:8%;width:96%!important}
+
+@media(max-width:820px){
+  .story-neu .r-bf .bf{--bf-w:16px}
+  .a2-stage{width:178%;margin-left:-56%}
+  .s2-stage{width:150%;margin-left:-50%}
+  .story-neu .story-mut{height:340vh}
+  .story-neu .sm-scene{height:min(86vw,calc(100svh - var(--nav-h) - 230px));min-height:70vw;margin-block:auto 6vh}
+  .story-neu .sm-held2{width:auto;height:56%;bottom:9%}
+  .story-neu .sm-zopf2{left:3%;width:auto;height:43%;bottom:13%}
+  .story-neu .sm-group .wk{height:44%;bottom:14%}
+  .story-neu .z-walk{height:44%;bottom:13%}
+  .row4 .wk{height:80%}
+}
+@media(prefers-reduced-motion:reduce){
+  .sw,.leaf,.sm-bf{animation:none!important}
+  .leaf{opacity:.8;transform:translate(60%,200%) rotate(40deg)}
+  .sm-bf,.sm-zopf2 img,.z-walk,.sm-held2 .stop,.sm-held2 .h-walk,.help-walk,.story-neu .balance-help{transition:none}
+}
+
+/* ── Atmosphäre: ein Farbbogen über die Geschichte ──
+   Allein: blasser, kühler Morgendunst (wenig Farbe, viel Papier)
+   Mut: der Himmel wird warm, sobald sie sich aufrichtet
+   Schaukeln & Kreis: goldenes Abendlicht in Ashras Gelb-Apricot */
+.alone2 .a2-stage{isolation:isolate}
+.alone2 .a2-stage::before{content:"";position:absolute;inset:-6% -14% 30% -14%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 60% 70% at 70% 38%,rgba(214,206,196,.38),transparent 72%),
+             radial-gradient(ellipse 40% 50% at 30% 30%,rgba(226,219,208,.32),transparent 70%)}
+.sm-scene{isolation:isolate}
+.sm-scene::before{content:"";position:absolute;inset:-30% -10% 18% -10%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.6s ease;
+  background:radial-gradient(ellipse 42% 60% at 62% 58%,rgba(246,223,161,.55),transparent 72%),
+             radial-gradient(ellipse 30% 46% at 82% 50%,rgba(236,160,143,.2),transparent 70%)}
+.story-mut.up .sm-scene::before{opacity:1}
+.story-neu .together::before{content:"";position:absolute;inset:-14%;z-index:-1;pointer-events:none;border-radius:50%;
+  background:radial-gradient(circle at 50% 46%,rgba(246,223,161,.5),rgba(240,190,150,.16) 46%,transparent 68%)}
+@media(prefers-reduced-motion:reduce){.sm-scene::before{transition:none}}

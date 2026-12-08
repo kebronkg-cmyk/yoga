@@ -113,7 +113,11 @@
     wrap.setAttribute('aria-hidden', 'true');
     var inner = document.createElement('div');
     inner.className = 'bf';
-    inner.style.setProperty('--bf-w', a.width + 'px');
+    /* path 'viewer': der Falter fliegt erst auf uns zu (wird groß), dann hoch ins Logo */
+    var viewer = opts.path === 'viewer';
+    var peak = viewer ? (opts.peak || 6) : 1;
+    var bw = a.width * peak, bh = a.height * peak;
+    inner.style.setProperty('--bf-w', bw + 'px');
     wrap.appendChild(inner);
     document.body.appendChild(wrap);
     var bf = new Butterfly(inner, 'flutter');
@@ -126,7 +130,8 @@
     // Bogen: erst hoch und leicht zur Seite, dann in einer Schleife in die Ecke
     var x1 = x0 + vw * 0.10, y1 = y0 - vh * 0.42;
     var x2 = x3 + vw * 0.30, y2 = y3 + vh * 0.34;
-    var s0 = 1, s3 = b.width / a.width;
+    if (viewer) { x1 = x0 - vw * 0.10; y1 = y0 + vh * 0.10; x2 = x3 + vw * 0.36; y2 = y3 + vh * 0.42; }
+    var s0 = 1 / peak, s3 = b.width / bw;
     var T = opts.duration || 3200;
     var t0 = performance.now();
     var px = x0, py = y0, head = 0;
@@ -151,9 +156,13 @@
         }
         px = x; py = y;
         var s = lerp(s0, s3, t);
+        if (viewer) {
+          var k = 0.3;
+          s = raw < k ? lerp(s0, 1, 1 - Math.pow(1 - raw / k, 2)) : lerp(1, s3, ease((raw - k) / (1 - k)));
+        }
         // Gleitphasen in der Mitte des Fluges
         if (raw > 0.38 && raw < 0.52) bf.set('glide'); else if (raw < 0.92) bf.set('flutter'); else bf.set('rest');
-        wrap.style.transform = 'translate3d(' + (x - a.width / 2).toFixed(1) + 'px,' + (y - a.height / 2).toFixed(1) + 'px,0) rotate(' + (head * (1 - raw)).toFixed(2) + 'deg) scale(' + s.toFixed(4) + ')';
+        wrap.style.transform = 'translate3d(' + (x - bw / 2).toFixed(1) + 'px,' + (y - bh / 2).toFixed(1) + 'px,0) rotate(' + (head * (1 - raw)).toFixed(2) + 'deg) scale(' + s.toFixed(4) + ')';
         wrap.style.transformOrigin = '50% 50%';
         if (raw < 1) requestAnimationFrame(frame);
         else {

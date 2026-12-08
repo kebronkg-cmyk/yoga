@@ -88,7 +88,7 @@
         ib.burst(1400);
         setTimeout(function () {
           if (trace) trace.classList.add('show');
-          Butterfly.flyTo(intro, navBf, { duration: 3000 }).then(function () { if (navB) navB.burst(1200); });
+          Butterfly.flyTo(intro, navBf, intro.getAttribute('data-intro-path') === 'viewer' ? { duration: 3600, path: 'viewer', peak: 6 } : { duration: 3000 }).then(function () { if (navB) navB.burst(1200); });
         }, 650);
       };
       var onFirst = function () { if (window.scrollY > 30) go(); };
