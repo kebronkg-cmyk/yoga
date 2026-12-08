@@ -1,0 +1,67 @@
+/* Resilienz – Fassung 4: gemalte Einzelbilder statt Bein-Gelenken.
+   Jede Figur ist ein Stapel gleich großer Bilder (gemeinsame Grundlinie, gemeinsamer Rumpf-Ankerpunkt);
+   sichtbar ist immer genau eines – darum nie vier Beine. */
+
+/* ── Sprite: Ankerpunkt = Rumpfmitte auf der Grundlinie ── */
+.sp{position:absolute;aspect-ratio:var(--ar);pointer-events:none;
+  transform-origin:calc(var(--ax) * 100%) 100%;translate:calc(var(--ax) * -100%) 0}
+.sp.flip{scale:-1 1}
+.sp img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;visibility:hidden}
+.sp img.on{visibility:visible}
+
+/* Kapitel 2 · Allein: die drei gehen hinten vorbei */
+.a2-group .sp{bottom:15%;height:25%}
+
+/* Kapitel 3 · Halt */
+.story-v4 .help-walk{bottom:4%;height:84%;transition:opacity .35s ease}
+
+/* Kapitel 4 · Mitmachen */
+.row4 .sp{bottom:2%;height:80.5%}
+.row4 .sp[data-sp="held"]{height:84%}
+
+/* ── Kapitel 6 + 7 · Die Reise: Mut auf dem Schulhof, dann ohne Schnitt zur Schaukel ──
+   Eine Kamerafahrt: die Welt liegt in .jr-world, story-v4.js setzt alle Positionen in Pixeln. */
+.story-v4 .reise{height:1050vh}
+.reise .sm-stage{background:var(--creme)}
+.reise .sm-copy{position:relative;z-index:3;transition:opacity .9s var(--ease),translate .9s var(--ease)}
+.reise.leave .sm-copy{opacity:0;translate:0 -14px;pointer-events:none}
+.jr-world{position:absolute;inset:0;z-index:0;overflow:hidden;contain:layout paint}
+.jr-world img,.jr-world .sp,.jr-world .jr-o{position:absolute;left:0;top:0;max-width:none;translate:none;will-change:transform}
+.jr-far img{transform-origin:50% 80%;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);
+  -webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent) intersect,linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.jr-abend{opacity:0}
+.jr-glow{position:absolute;inset:-10% -10% 0;pointer-events:none;opacity:0;transition:opacity 1.6s ease;
+  background:radial-gradient(ellipse 46% 52% at 58% 52%,rgba(246,223,161,.5),transparent 72%),
+             radial-gradient(ellipse 30% 40% at 80% 46%,rgba(236,160,143,.2),transparent 70%)}
+.reise.up .jr-glow{opacity:1}
+.jr-near{position:absolute;inset:0}
+.jr-o{transform-origin:0 0}
+.jr-world .sp{transform-origin:calc(var(--ax) * 100%) calc(var(--ay,1) * 100%)}
+.jr-fade{transition:opacity .32s ease}
+.jr-falter{position:absolute;left:0;top:0;transform-origin:var(--fx,50%) var(--fy,92%)}
+.jr-falter img{position:absolute;left:50%;top:0;height:100%;width:auto;translate:-50% 0;visibility:hidden;max-width:none}
+.jr-falter img.on{visibility:visible}
+.jr-falter.rest img.on{animation:falter-atmen 2.6s ease-in-out infinite;transform-origin:60% 90%}
+@keyframes falter-atmen{0%,70%,100%{scale:1 1}80%{scale:.72 1}90%{scale:.94 1}}
+.jr-laugh{animation:lachen .9s ease-in-out infinite}
+.jr-laugh.l2{animation-delay:-.3s}.jr-laugh.l3{animation-delay:-.55s}
+@keyframes lachen{0%,100%{margin-top:0}50%{margin-top:-.6%}}
+
+.jr-say2{position:absolute;z-index:3;right:max(5vw,16px);top:calc(var(--nav-h) + clamp(24px,5vh,64px));margin:0;text-align:right;max-width:min(560px,90vw);
+  padding:18px 0 22px 40px;isolation:isolate;opacity:0;translate:0 12px;transition:opacity 1.2s var(--ease),translate 1.2s var(--ease);pointer-events:none}
+.jr-say2::before{content:"";position:absolute;inset:-30% -20% -30% -12%;z-index:-1;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,250,242,.92),rgba(255,250,242,.7) 55%,transparent)}
+.jr-say2 .kicker{display:block;margin-bottom:10px}
+.jr-line{display:block;font:400 clamp(44px,5.6vw,92px)/1 var(--hand);color:var(--petrol-soft)}
+.reise.swing .jr-say2{opacity:1;translate:0 0}
+
+@media(max-width:820px){
+  .story-v4 .reise{height:900vh}
+  .jr-line{font-size:clamp(40px,12vw,60px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .story-v4 .reise{height:auto}
+  .reise .sm-stage{position:relative;height:100svh}
+  .jr-falter.rest img.on,.jr-laugh{animation:none}
+}

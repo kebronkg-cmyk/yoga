@@ -1,0 +1,40 @@
+/* Überarbeitung Dez. 2026 – gilt für alle Resilienz-Fassungen */
+
+/* ── Sechs Bereiche: eine diagonale Kaskade von links oben nach rechts unten ──
+   kein Papierzettel, kein Klebeband: große Ziffer, ein Aquarell-Hauch, eine feine Linie */
+.cards{gap:clamp(56px,6vw,96px) clamp(28px,4vw,72px);margin-top:clamp(48px,5vw,80px)}
+.card{background:none;box-shadow:none;rotate:0deg;padding:0;isolation:isolate;transition:translate .8s var(--ease)}
+.card:hover{rotate:0deg;translate:0 -3px;box-shadow:none}
+.card:nth-child(3n+2){margin-top:clamp(44px,5.4vw,90px)}
+.card:nth-child(3n){margin-top:clamp(88px,10.8vw,180px)}
+.card:nth-child(n+4){margin-left:clamp(0px,3vw,48px)}
+.card::before{top:-28%;left:-14%;width:clamp(150px,15vw,220px);height:clamp(150px,15vw,220px);translate:none;rotate:none;clip-path:none;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--t) 80%,transparent),color-mix(in srgb,var(--t) 34%,transparent) 60%,transparent);filter:blur(4px);z-index:-1}
+.card-n{position:static;display:block;font:italic 300 clamp(70px,7vw,112px)/.78 var(--serif);color:var(--c);opacity:.9;margin:0 0 18px;letter-spacing:-.04em}
+.card h3{padding-right:0;margin:0 0 14px;font-size:clamp(28px,2.5vw,38px)}
+.card h3::after{content:"";display:block;width:42px;height:1px;margin-top:16px;background:var(--c);opacity:.55;transition:width .8s var(--ease)}
+.card:hover h3::after{width:84px}
+.card p{max-width:30ch;line-height:1.55}
+@media(max-width:820px){
+  .cards{grid-template-columns:1fr;gap:46px;margin-top:40px}
+  .card,.card:nth-child(n){margin:0;padding:0;rotate:0deg;width:84%}
+  .card:nth-child(even){margin-left:auto;text-align:right}
+  .card:nth-child(even) h3::after{margin-left:auto}
+  .card:nth-child(even) p{margin-left:auto}
+  .card:nth-child(even)::before{left:auto;right:-10%}
+  .card::before{width:150px;height:150px;top:-30%;left:-10%}
+  .card-n{font-size:72px;right:auto;top:auto;margin-bottom:12px}
+  .card h3{font-size:28px;padding-right:0}
+  .card p{font-size:15.5px}
+}
+
+/* ── „Erleben statt nur darüber reden“: hell und warm statt dunkler grüner Klecks ── */
+.erleben{color:var(--ink)}
+.erleben::before{top:-6%;bottom:0;
+  background:url(../img/art/wiese.webp) center bottom/max(100%,1500px) auto no-repeat,
+    radial-gradient(ellipse 60% 40% at 50% 40%,rgba(250,238,220,.5),transparent 80%)}
+.erleben h2 span{color:var(--koralle-text)}
+.erleben p{opacity:1}
+.erleben .say-dark{color:var(--ink-soft,#5b5a55)}
+.erleben .say-dark::before{background:var(--koralle)}
+@media(max-width:820px){.erleben::before{background-size:260% auto,auto;background-position:46% bottom,center}}

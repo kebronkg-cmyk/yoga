@@ -1,0 +1,137 @@
+/* Fassung 5 – nur für die Seiten im Ordner v4/ (Ashras Fassung bleibt unberührt) */
+
+/* ── Kapitel 3 · Gleichgewicht ── */
+.halt{position:relative;height:320vh;background:var(--creme)}
+.ht-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:center;gap:clamp(16px,3vw,48px);padding:var(--nav-h) var(--gutter) clamp(16px,4vh,48px);box-sizing:border-box}
+.ht-copy{position:relative;z-index:2;max-width:30ch}
+.ht-copy .kicker{margin:0 0 14px}
+.ht-say{margin:0;font:italic 400 clamp(28px,3.1vw,46px)/1.16 var(--serif);color:var(--ink);letter-spacing:-.005em;text-wrap:balance;opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.ht-say2{margin:18px 0 0;font:italic 400 clamp(21px,1.9vw,28px)/1.3 var(--serif);color:var(--koralle-text);opacity:0;transform:translateY(10px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.halt.ht-stable .ht-say{opacity:1;transform:none}
+.halt.ht-together .ht-say2{opacity:1;transform:none}
+.ht-scene{position:relative;height:min(78svh,720px);min-width:0}
+.ht-scene img,.ht-actor img{position:absolute;left:0;top:0;max-width:none;will-change:transform}
+.ht-stamm{height:auto}
+.ht-actor img{visibility:hidden}
+.ht-actor img.on{visibility:visible}
+.ht-glow{position:absolute;left:0;top:0;width:180px;height:180px;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,rgba(246,200,110,.55) 0%,rgba(246,200,110,.22) 38%,rgba(236,160,143,0) 70%);mix-blend-mode:multiply}
+.ht-glow::after{content:"";position:absolute;inset:18%;border-radius:50%;border:1.5px solid rgba(233,120,104,.45)}
+@media (max-width:759px){
+  .halt{height:300vh}
+  .ht-stage{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-items:start;padding-top:calc(var(--nav-h) + 12px)}
+  .ht-copy{max-width:none;min-height:9.5em}
+  .ht-scene{height:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .halt{height:auto}
+  .ht-stage{position:relative;height:auto;min-height:100svh}
+  .ht-say,.ht-say2{transition:none}
+}
+
+/* ── Kapitel 5c · Verwandlung ── */
+.verw{position:relative;height:280vh;background:var(--creme)}
+.vw-stage{position:sticky;top:0;height:100vh;height:100svh;box-sizing:border-box;padding:calc(var(--nav-h) + 3vh) var(--gutter) 5vh;display:grid;grid-template-rows:auto 1fr auto;align-items:center;justify-items:center;overflow:hidden}
+.vw-stage::before{content:"";position:absolute;left:50%;top:56%;width:min(110vw,1300px);aspect-ratio:2/1;translate:-50% -50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(246,200,110,calc(var(--vp,0) * .32)),rgba(236,160,143,calc(var(--vp,0) * .12)) 55%,transparent 75%)}
+.vw-head{position:relative;text-align:center}
+.vw-head .kicker{margin:0 0 10px}
+.vw-h{margin:0;font:400 clamp(34px,4.6vw,68px)/1.05 var(--serif);color:var(--ink);letter-spacing:-.015em}
+.vw-h em{font-style:italic;color:var(--koralle-text)}
+.vw-row{position:relative;z-index:1;list-style:none;margin:0;padding:0;width:min(1100px,100%);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:clamp(8px,3vw,48px)}
+.vw-st{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2vh,22px);opacity:calc(.08 + var(--a,0) * .92);transform:translateY(calc((1 - var(--a,0)) * 18px))}
+.vw-img{--ih:clamp(110px,24vh,240px);display:flex;align-items:flex-end;justify-content:center;height:var(--ih);width:100%}
+.vw-img img{display:block;max-height:var(--ih);max-width:100%;width:auto;height:auto}
+.vw-1 .vw-img img{max-width:86%;max-height:calc(var(--ih) * .62)}
+.vw-2 .vw-img img{max-height:var(--ih)}
+.vw-3 .vw-img img{max-height:calc(var(--ih) * .78)}
+.vw-3 .vw-img img{transform:translateY(calc(var(--fly,0) * -26%)) rotate(calc(var(--fly,0) * -6deg)) scaleX(calc(.12 + var(--open,0) * .88));transform-origin:50% 60%}
+.vw-w{font:italic 400 clamp(20px,2vw,30px)/1 var(--serif);color:var(--ink-soft)}
+/* Linie: nur als feiner Strich unter den Wörtern */
+.vw-path{display:none;position:absolute;left:50%;top:calc(50% + clamp(60px,14vh,150px));translate:-50% 0;width:min(1000px,86vw);height:40px;overflow:visible;pointer-events:none}
+.vw-path path{fill:none;stroke:var(--koralle);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--vline,0));vector-effect:non-scaling-stroke;opacity:.55}
+.vw-foot{position:relative;text-align:center;max-width:44ch}
+.vw-lede{margin:0 0 10px;color:var(--ink-soft);opacity:calc(var(--foot,0));transform:translateY(calc((1 - var(--foot,0)) * 10px))}
+.vw-claim{margin:0;font:italic 400 clamp(24px,2.4vw,36px)/1.2 var(--serif);color:var(--ink);opacity:var(--claim,0);transform:translateY(calc((1 - var(--claim,0)) * 10px))}
+.vw-3.flap .vw-img img{animation:vw-flap 2.8s ease-in-out infinite}
+@keyframes vw-flap{0%,100%{scale:1 1}45%{scale:.78 1}55%{scale:.8 1}}
+@media (max-width:759px){
+  .verw{height:240vh}
+  .vw-path{display:none}
+  .vw-row{gap:6px}
+  .vw-img{--ih:clamp(100px,21vh,190px)}
+  .vw-w{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  .verw{height:auto}
+  .vw-stage{position:relative;height:auto;min-height:100svh;gap:40px}
+  .verw .vw-st{--a:1}.verw .vw-3{--open:1}
+  .verw{--vline:1;--foot:1;--claim:1;--vp:1}
+  .vw-3.flap .vw-img img{animation:none}
+}
+
+/* ── Yoga · Flügel: spreizen, symmetrisch zusammenklinken, Impuls nach außen, langsam wieder öffnen ── */
+/* Aquarell-Falter (Brücke „Yoga macht auch Kinder stark“) */
+.clap{position:relative;width:var(--cl-w,120px);aspect-ratio:720/514;perspective:calc(var(--cl-w,120px) * 3)}
+.y-bridge .clap{--cl-w:120px}
+@media(max-width:820px){.y-bridge .clap{--cl-w:96px}}
+.cl-body{position:absolute;inset:0;transform-style:preserve-3d;animation:cl-body 7s infinite}
+.cl-w{position:absolute;top:0;width:50%;height:100%;object-fit:contain;max-width:none;backface-visibility:visible;user-select:none;-webkit-user-drag:none}
+.cl-w.l{left:0;transform-origin:100% 50%;animation:cl-l 7s infinite}
+.cl-w.r{right:0;transform-origin:0% 50%;animation:cl-r 7s infinite}
+@keyframes cl-l{
+  0%{transform:rotateY(0) translateX(0) rotate(0);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  36%{transform:rotateY(-8deg) translateX(0) rotate(-5deg);animation-timing-function:cubic-bezier(.7,0,1,.6)}
+  43%{transform:rotateY(86deg) translateX(0) rotate(0);animation-timing-function:ease-out}
+  46%{transform:rotateY(76deg) translateX(0) rotate(0);animation-timing-function:ease-in-out}
+  58%{transform:rotateY(80deg) translateX(0) rotate(0);animation-timing-function:cubic-bezier(.2,.6,.3,1)}
+  92%,100%{transform:rotateY(0) translateX(0) rotate(0)}
+}
+@keyframes cl-r{
+  0%{transform:rotateY(0) translateX(0) rotate(0);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  36%{transform:rotateY(8deg) translateX(0) rotate(5deg);animation-timing-function:cubic-bezier(.7,0,1,.6)}
+  43%{transform:rotateY(-86deg) translateX(0) rotate(0);animation-timing-function:ease-out}
+  46%{transform:rotateY(-76deg) translateX(0) rotate(0);animation-timing-function:ease-in-out}
+  58%{transform:rotateY(-80deg) translateX(0) rotate(0);animation-timing-function:cubic-bezier(.2,.6,.3,1)}
+  92%,100%{transform:rotateY(0) translateX(0) rotate(0)}
+}
+@keyframes cl-body{0%,42.5%,52%,100%{transform:none}44%{transform:translateY(-3%) scale(1.03)}}
+.cl-ring{position:absolute;left:50%;top:48%;width:70%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;border:1.5px solid var(--koralle);opacity:0;pointer-events:none;animation:cl-ring 7s infinite}
+.cl-ring.r2{border-color:var(--gelb,#E9B949);border-width:1px;animation-delay:.18s}
+@keyframes cl-ring{0%,42.5%{opacity:0;transform:scale(.25)}44%{opacity:.7;transform:scale(.4);animation-timing-function:cubic-bezier(.1,.7,.3,1)}66%,100%{opacity:0;transform:scale(2.6)}}
+
+/* Linien-Skizze (Workshops & Retreats): dieselbe Bewegung, Drehpunkt ist der Körper (0|0) */
+.la.clap .la-w{transform-box:view-box;transform-origin:0 0;animation:la-clap 7s infinite}
+.la.clap .la-l{animation-name:la-clap-l}
+@keyframes la-clap{
+  0%{transform:scaleX(1) rotate(0);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  36%{transform:scaleX(1.06) rotate(-4deg);animation-timing-function:cubic-bezier(.7,0,1,.6)}
+  43%{transform:scaleX(.05) rotate(0);animation-timing-function:ease-out}
+  46%{transform:scaleX(.16) rotate(0)}
+  58%{transform:scaleX(.1) rotate(0);animation-timing-function:cubic-bezier(.2,.6,.3,1)}
+  92%,100%{transform:scaleX(1) rotate(0)}
+}
+@keyframes la-clap-l{
+  0%{transform:scaleX(1) rotate(0);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+  36%{transform:scaleX(1.06) rotate(4deg);animation-timing-function:cubic-bezier(.7,0,1,.6)}
+  43%{transform:scaleX(.05) rotate(0);animation-timing-function:ease-out}
+  46%{transform:scaleX(.16) rotate(0)}
+  58%{transform:scaleX(.1) rotate(0);animation-timing-function:cubic-bezier(.2,.6,.3,1)}
+  92%,100%{transform:scaleX(1) rotate(0)}
+}
+.la .la-ring{fill:none;stroke:currentColor;stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:50% 50%;animation:la-ring 7s infinite}
+.la .la-ring.r2{stroke-width:.8;animation-delay:.2s}
+@keyframes la-ring{0%,42.5%{opacity:0;transform:scale(.2)}44%{opacity:.9;transform:scale(.3);animation-timing-function:cubic-bezier(.1,.7,.3,1)}68%,100%{opacity:0;transform:scale(2.4)}}
+@media (prefers-reduced-motion:reduce){
+  .cl-body,.cl-w,.cl-ring,.la.clap .la-w,.la .la-ring{animation:none}
+}
+
+/* ===== Startseite · Über mich: Ensō hinter dem Porträt ===== */
+.h-about-me{position:relative;isolation:isolate}
+.h-about-me::before{content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:min(134%,580px);aspect-ratio:1;left:min(50%,215px);top:-9%;translate:-50% 0;
+  background:url(../img/ueber/um-enso.webp) center/contain no-repeat;
+  opacity:0;scale:.92;rotate:38deg;transition:opacity 1.4s var(--ease),scale 1.8s var(--ease),rotate 2.4s var(--ease)}
+.h-about-me.enso-in::before,html:not(.js) .h-about-me::before{opacity:.95;scale:1;rotate:52deg}
+@media(max-width:860px){.h-about-me::before{width:min(122%,480px);left:min(45%,192px);top:-8%}}
+@media(prefers-reduced-motion:reduce){.h-about-me::before{transition:none;opacity:.95;scale:1;rotate:52deg}}

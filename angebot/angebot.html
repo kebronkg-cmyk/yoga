@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Angebot Webdesign & Print</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #3b3a36;
+    --muted: #8a857c;
+    --sage: #7f9a83;
+    --rose: #d9a5a0;
+    --lav: #b6a6c9;
+    --line: #e7e1d8;
+    --soft: #f7f3ee;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  body {
+    font-family: "Inter", sans-serif;
+    font-weight: 300;
+    color: var(--ink);
+    font-size: 9.6pt;
+    line-height: 1.45;
+  }
+  .page {
+    width: 210mm; height: 297mm;
+    padding: 16mm 20mm 14mm;
+    position: relative; overflow: hidden;
+  }
+  .serif { font-family: "Bitstream Charter", "Caladea", serif; }
+
+  /* Deko */
+  .bf-top { position: absolute; top: 12mm; right: 18mm; width: 34mm; opacity: .95; }
+  .bf-small { position: absolute; width: 11mm; opacity: .7; }
+  .bf-a { top: 31mm; right: 82mm; transform: rotate(-18deg); }
+  .bf-b { bottom: 40mm; right: 22mm; left: auto; transform: rotate(14deg); width: 9mm; opacity: .55; }
+  .dots { position: absolute; top: 26mm; right: 50mm; width: 30mm; opacity: .5; }
+
+  header .name { font-size: 20pt; letter-spacing: .5px; margin: 0; font-weight: 400; }
+  header .role { color: var(--sage); text-transform: uppercase; letter-spacing: 2.5px; font-size: 7.5pt; font-weight: 500; margin-top: 2px; }
+  header .contact { color: var(--muted); font-size: 8.5pt; margin-top: 4px; }
+
+  .title-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 6mm; padding-bottom: 3mm; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 26pt; margin: 0; font-weight: 400; line-height: 1; }
+  h1 span { color: var(--rose); }
+  .meta { text-align: right; font-size: 8.5pt; color: var(--muted); line-height: 1.6; }
+  .meta b { color: var(--ink); font-weight: 500; }
+
+  .intro { margin: 4mm 0 3mm; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 500; font-size: 7.5pt; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); padding: 0 0 2mm; border-bottom: 1px solid var(--line); }
+  th:last-child, td.p { text-align: right; white-space: nowrap; }
+  td { padding: 1.9mm 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.p { font-weight: 400; padding-left: 6mm; }
+  td .t { font-weight: 500; }
+  td .d { color: var(--muted); font-size: 8.5pt; }
+  tr.group td { border-bottom: none; padding: 3mm 0 0.5mm; color: var(--sage); font-weight: 500; font-size: 8pt; text-transform: uppercase; letter-spacing: 2px; }
+
+  .total { display: flex; justify-content: space-between; align-items: center; background: var(--soft); border-radius: 3mm; padding: 3.5mm 5mm; margin-top: 4mm; }
+  .total .l { font-weight: 500; }
+  .total .l small { display: block; font-weight: 300; color: var(--muted); font-size: 8pt; }
+  .total .v { font-size: 17pt; }
+
+  .cols { display: flex; gap: 8mm; margin-top: 3mm; }
+  .box { flex: 1 1 0; min-width: 0; }
+  h2 { font-size: 11.5pt; font-weight: 400; margin: 0 0 2mm; }
+  h2::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--rose); margin-right: 7px; vertical-align: middle; }
+  .row { display: flex; justify-content: space-between; padding: 1.6mm 0; border-bottom: 1px dashed var(--line); }
+  .row > span:first-child { flex: 1 1 auto; min-width: 0; }
+  .row > span:last-child { white-space: nowrap; padding-left: 4mm; flex: none; }
+  .note { color: var(--muted); font-size: 8.3pt; margin-top: 2mm; }
+  ul { margin: 0; padding-left: 4mm; }
+  li { margin: 0 0 1.2mm; }
+
+  .sign { display: flex; gap: 12mm; margin-top: 9mm; }
+  .sign div { flex: 1; border-top: 1px solid var(--ink); padding-top: 1.5mm; font-size: 8pt; color: var(--muted); }
+  .sign-label { margin: 1mm 0 0; font-weight: 500; }
+
+  footer { position: absolute; bottom: 7mm; left: 20mm; right: 20mm; text-align: center; font-size: 7.8pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 2.5mm; }
+</style>
+</head>
+<body>
+<div class="page">
+
+
+  <header>
+    <p class="name serif">Kebron Gebretensae</p>
+    <div class="role">Webdesign &amp; Grafik</div>
+    <div class="contact">kebron.kg@gmail.com</div>
+  </header>
+
+  <div class="title-row">
+    <h1 class="serif">Angebot<span>.</span></h1>
+    <div class="meta">
+      Angebots-Nr. <b>2026-002</b><br>
+      Datum <b>30.11.2026</b><br>
+      Gültig bis <b>30.12.2026</b>
+    </div>
+  </div>
+
+  <p class="intro">Danke für dein Feedback! Hier ist das angepasste Angebot für deine Website zu Yoga &amp; Resilienz und die passenden Drucksachen.</p>
+
+  <table>
+    <thead><tr><th>Leistung</th><th>Preis</th></tr></thead>
+    <tbody>
+      <tr class="group"><td colspan="2">Website</td></tr>
+      <tr>
+        <td><div class="t">Website Yoga &amp; Resilienz – eine Domain, zwei Landing-Pages</div>
+          <div class="d">Startseite, Landing-Page Yoga, Landing-Page Resilienz, Kontakt, Impressum &amp; Datenschutz · mobil optimiert, Kontaktformular · Typografie, Farben &amp; Layout · Einbindung deiner Fotos, Grafiken, Videos &amp; Texte</div></td>
+        <td class="p">1.300,00 €</td>
+      </tr>
+      <tr>
+        <td><div class="t">Einrichtung von Domain, Hosting &amp; E-Mail-Postfächern</div>
+          <div class="d">Domain und Postfächer laufen auf deinen Namen</div></td>
+        <td class="p">inklusive</td>
+      </tr>
+      <tr class="group"><td colspan="2">Print-Design</td></tr>
+      <tr>
+        <td><div class="t">Falzflyer Resilienz, dreiteilig (6 Seiten)</div><div class="d">Überarbeitung deiner Entwürfe, inkl. druckfertiger Daten</div></td>
+        <td class="p">220,00 €</td>
+      </tr>
+      <tr>
+        <td><div class="t">Visitenkarte Yoga &amp; Resilienz</div><div class="d">Beidseitiges Layout, inkl. druckfertiger Daten</div></td>
+        <td class="p">120,00 €</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="total">
+    <div class="l">Gesamtbetrag (einmalig)<small>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</small></div>
+    <div class="v serif">1.640,00 €</div>
+  </div>
+
+  <div class="cols">
+    <div class="box">
+      <h2 class="serif">Inklusive</h2>
+      <ul>
+        <li>3 Korrekturschleifen für die Website</li>
+        <li>2 Korrekturschleifen je Print-Design</li>
+        <li>Bilder zuschneiden &amp; fürs Web optimieren</li>
+      </ul>
+      <p class="note">Weitere Korrekturrunden: kleine Änderungen ca. 50 €, größere ca. 100–150 €, immer vorher abgestimmt. Druckkosten sind nicht enthalten.</p>
+      <h2 class="serif" style="margin-top:3mm">Laufende Kosten</h2>
+      <p style="margin:0">Hosting: 0 €. Domain &amp; E-Mail-Paket direkt beim Anbieter auf deinen Namen: ca. 3–5 € / Monat.</p>
+    </div>
+    <div class="box">
+      <h2 class="serif">Optional, monatlich kündbar</h2>
+      <div class="row"><span>Website-Pflege<span style="display:block;color:var(--muted);font-size:8.3pt">Bis ca. 1 Std./Monat: Texte, Bilder, Termine, Workshops</span></span><span>20,00 € / Monat</span></div>
+      <div class="row"><span>Google SEO<span style="display:block;color:var(--muted);font-size:8.3pt">Optimierung für Google, Unternehmensprofil, Monatsbericht</span></span><span>35,00 € / Monat</span></div>
+      <h2 class="serif" style="margin-top:4mm">Zahlung</h2>
+      <p style="margin:0">Jeweils nach Fertigstellung der Website bzw. der Druckdaten.</p>
+    </div>
+  </div>
+
+  <p class="sign-label">Angebot angenommen</p>
+  <div class="sign" style="margin-top:6mm">
+    <div>Name und Anschrift der Auftraggeberin</div>
+  </div>
+  <div class="sign" style="margin-top:6mm">
+    <div>Ort, Datum</div>
+    <div>Unterschrift</div>
+  </div>
+
+  <footer>Kebron Gebretensae · Webdesign &amp; Grafik · kebron.kg@gmail.com</footer>
+</div>
+</body>
+</html>
