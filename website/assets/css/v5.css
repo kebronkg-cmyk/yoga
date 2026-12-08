@@ -125,3 +125,13 @@
 @media (prefers-reduced-motion:reduce){
   .cl-body,.cl-w,.cl-ring,.la.clap .la-w,.la .la-ring{animation:none}
 }
+
+/* ===== Startseite · Über mich: Ensō hinter dem Porträt ===== */
+.h-about-me{position:relative;isolation:isolate}
+.h-about-me::before{content:"";position:absolute;z-index:-1;pointer-events:none;
+  width:min(134%,580px);aspect-ratio:1;left:min(50%,215px);top:-9%;translate:-50% 0;
+  background:url(../img/ueber/um-enso.webp) center/contain no-repeat;
+  opacity:0;scale:.92;rotate:38deg;transition:opacity 1.4s var(--ease),scale 1.8s var(--ease),rotate 2.4s var(--ease)}
+.h-about-me.enso-in::before,html:not(.js) .h-about-me::before{opacity:.95;scale:1;rotate:52deg}
+@media(max-width:860px){.h-about-me::before{width:min(122%,480px);left:min(45%,192px);top:-8%}}
+@media(prefers-reduced-motion:reduce){.h-about-me::before{transition:none;opacity:.95;scale:1;rotate:52deg}}
