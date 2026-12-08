@@ -11,7 +11,7 @@
   var seg = function (p, a, b) { return clamp((p - a) / (b - a), 0, 1); };
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-  var IMG = 'assets/img/story/v4/';
+  var IMG = (document.documentElement.getAttribute('data-assets') || 'assets/') + 'img/story/v4/';
 
   /* Bildsätze: Leinwand w×h (Quellpixel, alle im selben Maßstab: Mütze ≈ 190 px), Anker ax/ay, Bildzahl */
   var SETS = {
