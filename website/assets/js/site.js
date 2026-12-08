@@ -79,22 +79,24 @@
       var ib = new Butterfly(intro, 'rest');
       var trace = $('.trace');
       var flown = false;
+      /* Logo oben links bleibt unsichtbar, bis der Falter dort landet */
+      var showLogo = function () { navBf.style.visibility = 'visible'; };
+      navBf.style.visibility = 'hidden';
       var go = function () {
         if (flown) return; flown = true;
         window.removeEventListener('scroll', onFirst);
         ib.burst(1400);
         setTimeout(function () {
           if (trace) trace.classList.add('show');
-          navBf.style.visibility = 'hidden';
           Butterfly.flyTo(intro, navBf, { duration: 3000 }).then(function () { if (navB) navB.burst(1200); });
         }, 650);
       };
       var onFirst = function () { if (window.scrollY > 30) go(); };
       if (RM) {
-        intro.style.visibility = 'hidden';
+        intro.style.visibility = 'hidden'; showLogo();
         if (trace) trace.classList.add('show');
       } else if (window.scrollY > window.innerHeight * 0.5) {
-        flown = true; intro.style.visibility = 'hidden'; if (trace) trace.classList.add('show');
+        flown = true; intro.style.visibility = 'hidden'; showLogo(); if (trace) trace.classList.add('show');
       } else {
         window.addEventListener('scroll', onFirst, { passive: true });
         if (!intro.hasAttribute('data-intro-scroll')) setTimeout(go, 3400);
@@ -103,7 +105,7 @@
       if (intro.hasAttribute('data-intro-scroll') && !RM) {
         window.addEventListener('scroll', function () {
           if (flown && window.scrollY < 8 && !d.querySelector('.bf-fly')) {
-            flown = false; intro.style.visibility = 'visible';
+            flown = false; intro.style.visibility = 'visible'; navBf.style.visibility = 'hidden';
             intro.animate([{ opacity: 0, transform: 'translateY(-14px)' }, { opacity: 1, transform: 'none' }], { duration: 1200, easing: 'cubic-bezier(.22,.61,.36,1)' });
             ib.burst(900);
             window.addEventListener('scroll', onFirst, { passive: true });

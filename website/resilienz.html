@@ -26,7 +26,7 @@
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Ashra Iovino – zur Startseite">
-      <span class="brand-mark"><span class="bf" style="--bf-w:44px"></span></span>
+      <span class="brand-mark"><span class="bf" style="--bf-w:44px;visibility:hidden"></span></span>
       <span class="brand-name">Ashra Iovino</span>
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen"><span></span><span></span></button>
@@ -43,12 +43,17 @@
 
 <!-- 1 · Hero -->
 <section class="r-hero" aria-labelledby="h-hero">
-  <div class="r-paint" aria-hidden="true">
-    <img class="r-paint-img" src="assets/img/art/hero-wash.webp" width="2400" height="1018" alt="" fetchpriority="high">
-    <img class="trace" src="assets/img/schmetterling-bunt.webp" alt="">
-    <div class="r-bf"><div class="bf" data-intro data-shadow></div></div>
+  <div class="r-stage">
+    <div class="r-stage-art" aria-hidden="true">
+      <img class="r-dream" src="assets/img/art/falter-hell.webp" width="1222" height="944" alt="" fetchpriority="high">
+      <span class="ground g0"></span>
+      <div class="r-kid">
+        <img src="assets/img/story/kind-8-hinten.webp" width="417" height="1000" alt="" fetchpriority="high">
+        <div class="r-bf"><div class="bf" data-intro data-shadow></div></div>
+      </div>
+    </div>
+    <p class="say r-say">In dir steckt mehr.</p>
   </div>
-  <div class="r-kid" aria-hidden="true"><img src="assets/img/story/kind-1-schuechtern.webp" width="369" height="1000" alt="" fetchpriority="high"></div>
   <div class="wrap r-hero-copy">
     <p class="kicker rv">Resilienz- &amp; Selbstbehauptungstraining für Kinder &amp; Jugendliche</p>
     <h1 id="h-hero" class="rv d1">Was macht <span>Kinder stark?</span></h1>
@@ -66,13 +71,14 @@
     <h2 id="h-intro" class="rv">Kinder wachsen jeden Tag an neuen Herausforderungen.</h2>
     <p class="lede rv d1">Mein Training unterstützt sie dabei, ihre eigenen Stärken zu entdecken, Vertrauen in sich selbst zu entwickeln und mit den Herausforderungen des Alltags sicherer umzugehen.</p>
   </div>
-  <div class="r-land" data-scene aria-hidden="true">
+  <div class="r-land" data-scene>
     <img class="r-land-img unfold unfold-y" src="assets/img/art/landschaft.webp" width="2373" height="1249" alt="" decoding="async">
     <div class="alone">
       <span class="ground g1"></span><span class="ground g2"></span>
       <img class="alone-kid" src="assets/img/story/kind-2-sitzend.webp" width="698" height="964" alt="" loading="lazy">
       <img class="alone-group" src="assets/img/story/gruppe.webp" width="795" height="1000" alt="" loading="lazy">
     </div>
+    <p class="say say-alone">Ich höre auf meine Gefühle – sie zeigen mir den Weg wie ein Kompass.</p>
   </div>
 </section>
 
@@ -84,11 +90,14 @@
         <h2 id="h-areas" class="rv">Mein Training verbindet</h2>
         <p class="rv d1">Sechs Bereiche, die zusammen innere Stärke wachsen lassen – für Kinder und Jugendliche, in der Gruppe und im Klassenverband.</p>
       </div>
+      <div class="balance-col">
       <div class="balance" data-scene aria-hidden="true">
-        <svg class="balance-line" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M4 26 C 70 18 130 30 200 24 S 330 16 396 22"/></svg>
+        <svg class="balance-line" aria-hidden="true" viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M4 26 C 70 18 130 30 200 24 S 330 16 396 22"/></svg>
         <div class="balance-kid"><img src="assets/img/story/kind-3-balance.webp" width="801" height="1000" alt="" loading="lazy"></div>
         <img class="balance-help" src="assets/img/story/helfende-hand.webp" width="723" height="1000" alt="" loading="lazy">
         <span class="ground g3"></span>
+      </div>
+      <p class="say">Füße auseinander, Schultern gerade – ich stehe stabil.</p>
       </div>
     </div>
     <ul class="cards" role="list">
@@ -113,10 +122,11 @@
       </ul>
     </div>
   </div>
-  <div class="runway" data-scene aria-hidden="true">
+  <div class="runway" data-scene>
     <img class="run-kid" src="assets/img/story/kind-4-rennen.webp" width="717" height="1000" alt="" loading="lazy">
     <img class="run-pair" src="assets/img/story/hand-in-hand.webp" width="855" height="1000" alt="" loading="lazy">
   </div>
+  <p class="say say-dark">Spaß und Spiel statt Streit und Stress.</p>
 </section>
 
 <!-- 5 · Kurs & Reise -->
@@ -163,7 +173,10 @@
         <p class="kicker">Meine Grenzen</p>
         <h2 id="h-mut">Wie sage ich „Nein“ – und wie kann ich <em>für mich einstehen?</em></h2>
       </div>
-      <p class="sm-merk">Ich bin stark und mutig.</p>
+      <div class="sm-right">
+        <p class="sm-merk">Ich bin stark und mutig.</p>
+        <p class="say sm-say">Ich lache nicht einfach mit, wenn andere runtergemacht werden.</p>
+      </div>
     </div>
     <div class="sm-scene" aria-hidden="true">
       <span class="sm-ground"></span>
@@ -198,6 +211,7 @@
           </label>
         </div>
         <img class="sc-applaus" src="assets/img/story/applaus.webp" width="989" height="877" alt="" aria-hidden="true">
+        <p class="say sc-say">Ich bin gut so, wie ich bin.</p>
       </div>
     </div>
   </div>
@@ -308,11 +322,11 @@
       <li class="rv d2">Ich kann Herausforderungen bewältigen.</li>
       <li class="rv d3">Und ich bin nicht allein.</li>
     </ol>
-    <div class="together" data-scene aria-hidden="true">
+    <div class="together" data-scene>
       <span class="ground g4"></span>
-      <img class="together-ring" src="assets/img/story/kreis.webp" width="911" height="900" alt="" loading="lazy">
-      <img class="together-kid" src="assets/img/story/kind-8-hinten.webp" width="417" height="1000" alt="" loading="lazy">
+      <img class="together-ring" src="assets/img/story/kreis-mit-held.webp" width="911" height="900" alt="" loading="lazy">
       <img class="together-bf" src="assets/img/schmetterling-bunt.webp" alt="" loading="lazy">
+      <p class="say together-say">Gemeinsam Stärke entfalten.</p>
     </div>
   </div>
 </section>
