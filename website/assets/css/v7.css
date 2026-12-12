@@ -211,8 +211,8 @@
 /* ---------------- Über mich ---------------- */
 .u7-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:max(680px,100svh)}
 .u7-hero .ph{order:2;min-height:620px}
-.u7-hero .ph img{object-position:50% 22%}
-.u7-hero .ph::after{content:"";position:absolute;inset:0 0 auto 0;height:170px;background:linear-gradient(to bottom,var(--paper) 0%,rgba(250,246,239,.7) 40%,rgba(250,246,239,0) 100%);pointer-events:none}
+.u7-hero .ph{margin-top:var(--nav-h)}
+.u7-hero .ph img{object-position:68% 24%;-webkit-mask-image:linear-gradient(to left,#000 72%,transparent 100%);mask-image:linear-gradient(to left,#000 72%,transparent 100%)}
 .u7-hero .txt{align-self:end;padding:calc(var(--nav-h) + 60px) clamp(36px,5vw,90px) clamp(60px,9vh,110px) max(5vw,20px,env(safe-area-inset-left,0px));max-width:calc(var(--max)/2 + 40px);justify-self:end;width:100%}
 .u7-hero .x1{font-size:clamp(96px,13vw,200px);line-height:.82}
 .u7-hero .lead{color:var(--terra)}
@@ -220,7 +220,6 @@
 @media(max-width:860px){
   .u7-hero{grid-template-columns:1fr;min-height:0}
   .u7-hero .ph{order:0;min-height:0;aspect-ratio:4/4.6}
-  .u7-hero .ph::after{height:84px}
   .u7-hero .ph img{-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 62%,transparent 100%)}
   .u7-hero .txt{padding:0 max(5vw,20px) 90px;margin-top:-40px;position:relative;max-width:none;justify-self:stretch}
 }
