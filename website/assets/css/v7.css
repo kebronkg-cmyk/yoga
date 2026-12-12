@@ -292,4 +292,31 @@
 .u7-contact small{display:block;margin-bottom:8px}
 .u7-contact a{color:var(--cream);text-decoration:none;border-bottom:1px solid rgba(255,245,233,.35);padding-bottom:3px}
 
+/* Bildtafel: Schachbrett aus Farbe und Moos-Duoton, feine Trennlinien wie eine botanische Tafel */
+.y7-plate-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 60px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.y7-plate-head .x2{margin:0}.y7-plate-head .t{margin:0;color:var(--cream-soft)}
+.y7-plate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(255,245,233,.32);border:1px solid rgba(255,245,233,.32);max-width:1360px;margin:0 auto;width:calc(100% - 2*max(5vw,20px))}
+.y7-plate figure{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--night)}
+.y7-plate img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:filter 1.4s var(--ease),transform 2.4s var(--ease)}
+.y7-plate figure::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#2E4A3A;mix-blend-mode:color;opacity:0;transition:opacity 1.4s var(--ease)}
+.y7-plate figure::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(8,24,24,.62),rgba(8,24,24,0))}
+.y7-plate figcaption{position:absolute;left:22px;bottom:18px;z-index:2;display:flex;gap:12px;align-items:baseline;color:var(--cream);font:300 italic clamp(18px,1.6vw,22px)/1.2 var(--serif)}
+.y7-plate figcaption span{font:400 11.5px/1 var(--sans);font-style:normal;letter-spacing:.2em;opacity:.8}
+/* Schachbrett: jedes zweite Feld als Moos-Duoton (3 Spalten) */
+.y7-plate figure:nth-child(odd) img{filter:grayscale(1) contrast(1.06) brightness(1.04)}
+.y7-plate figure:nth-child(odd)::before{opacity:.78}
+.y7-plate figure:hover img{filter:none;transform:scale(1.025)}
+.y7-plate figure:hover::before{opacity:0}
+.y7-plate figure:nth-child(6) img{object-position:62% 50%}
+@media(max-width:700px){
+  .y7-plate-head{grid-template-columns:1fr}
+  .y7-plate{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;border-inline:0}
+  .y7-plate figcaption{left:12px;bottom:10px;font-size:16px;gap:8px}
+  /* Schachbrett bei 2 Spalten: Felder 1, 4, 5 */
+  .y7-plate figure:nth-child(odd) img{filter:none}.y7-plate figure:nth-child(odd)::before{opacity:0}
+  .y7-plate figure:is(:nth-child(1),:nth-child(4),:nth-child(5)) img{filter:grayscale(1) contrast(1.06) brightness(1.04)}
+  .y7-plate figure:is(:nth-child(1),:nth-child(4),:nth-child(5))::before{opacity:.78}
+}
+@media (prefers-reduced-motion:reduce){.y7-plate img,.y7-plate figure::before{transition:none}.y7-plate figure:hover img{transform:none}}
+
 @media (prefers-reduced-motion:reduce){.y7-hero img,.u7-bf{animation:none!important}}
