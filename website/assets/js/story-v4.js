@@ -213,6 +213,8 @@
   function kick2() {}
   function render(p, now) {
     var u = L.u, P = L.pos;
+    /* Kinder erst zeigen, wenn die Bühne steht (sonst blitzen sie beim Hereinscrollen kurz auf) */
+    near.style.opacity = seg(p, .004, .035).toFixed(3);
     /* Kamera */
     var tw = seg(p, .69, .9), ew = ease(tw);
     /* die Kamera rückt mit ihm zu ihr hinüber, dann folgt sie den beiden zum Baum */

@@ -135,3 +135,39 @@
 .h-about-me.enso-in::before,html:not(.js) .h-about-me::before{opacity:.95;scale:1;rotate:52deg}
 @media(max-width:860px){.h-about-me::before{width:min(122%,480px);left:min(45%,192px);top:-8%}}
 @media(prefers-reduced-motion:reduce){.h-about-me::before{transition:none;opacity:.95;scale:1;rotate:52deg}}
+
+/* Kreis: kleiner Falter sitzt auf der Schulter des Jungen mit der blauen Mütze */
+.together div.together-ring{position:absolute}
+.together div.together-ring > img{position:static;display:block;width:100%;height:auto;max-width:100%}
+.together div.together-ring > img.shoulder-bf{position:absolute;left:53.2%;top:45.6%;width:6.4%;height:auto;transform-origin:78% 100%;animation:bf-rest 5.5s ease-in-out infinite}
+@keyframes bf-rest{0%,100%{transform:rotate(0)}45%{transform:rotate(-4deg) scaleX(.94)}55%{transform:rotate(-3deg) scaleX(.9)}}
+@media (prefers-reduced-motion:reduce){.together div.together-ring > img.shoulder-bf{animation:none}}
+
+/* Für Schulen: Mobbingprävention als ruhige Petrol-Tafel, feine Schmetterlings-Kontur statt Blatt */
+.schulen-grid{align-items:start}
+.schulen .method{position:relative;background:linear-gradient(165deg,#1B5A5E 0%,#164E52 55%,#123F43 100%);color:#FFF5E9;padding:clamp(34px,4.4vw,60px);box-shadow:0 40px 70px -46px rgba(16,52,55,.7);overflow:hidden;isolation:isolate}
+.schulen .method::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 50% at 100% 0%,rgba(239,120,104,.16),transparent 70%)}
+.schulen .method-bf{position:absolute;right:clamp(18px,3vw,40px);top:clamp(18px,3vw,36px);width:clamp(78px,7.5vw,112px);color:#F3C4BC;opacity:.75}
+.schulen .method-kick{margin:0 0 16px;font:400 12.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#F3C4BC}
+.schulen .method h3{font:400 clamp(32px,3vw,44px)/1.05 var(--serif);letter-spacing:-.015em;margin:0 0 18px;max-width:13ch;color:#FFF5E9}
+.schulen .method h3 em{font-style:italic;font-weight:300}
+.schulen .method-lede{margin:0;font-size:16px;line-height:1.7;color:rgba(255,245,233,.8)}
+.schulen .method .qs{counter-reset:q;list-style:none;margin:30px 0 34px;padding:0;gap:0;border-top:1px solid rgba(255,245,233,.18)}
+.schulen .method .qs li{counter-increment:q;display:grid;grid-template-columns:34px minmax(0,1fr);align-items:baseline;padding:12px 0 12px 0;border-bottom:1px solid rgba(255,245,233,.18);font:italic 300 clamp(19px,1.7vw,23px)/1.3 var(--serif)}
+.schulen .method .qs li::before{content:counter(q);position:static;width:auto;height:auto;border-radius:0;background:none;font:400 12px/1 var(--sans);font-style:normal;letter-spacing:.12em;color:#F3C4BC}
+.schulen .method-cols{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px}
+.schulen .method h4{margin:0 0 12px;font:400 12.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#F3C4BC}
+.schulen .method ul.plain{list-style:none;margin:0;padding:0;color:rgba(255,245,233,.78)}
+.schulen .method ul.plain li{position:relative;margin:0 0 10px;padding-left:16px;font-size:14.5px;line-height:1.55}
+.schulen .method ul.plain li::before{content:"";position:absolute;left:0;top:.68em;width:6px;height:1px;background:#F3C4BC}
+@media(max-width:600px){.schulen .method-cols{grid-template-columns:1fr}.schulen .method-bf{width:64px}}
+
+/* Über mich (Resilienz): mehr Kontrast, Text taucht erst auf dem fertigen Bild hell wieder auf */
+.r-about{--shade:linear-gradient(270deg,rgba(11,24,19,.84) 0%,rgba(11,24,19,.46) 38%,rgba(11,24,19,0) 68%),linear-gradient(0deg,rgba(11,24,19,.6),rgba(11,24,19,0) 55%)}
+.r-about .reveal-media{will-change:clip-path,transform}
+.r-about .r-about-stage > .on-img{opacity:clamp(0,max(1 - (var(--e,0) - .16) * 6,(var(--e,0) - .7) * 4.5),1)}
+.r-about.lit .on-img{text-shadow:0 2px 30px rgba(6,16,12,.45)}
+.r-about .kicker.on-img{font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.r-about-text{text-shadow:0 2px 20px rgba(6,16,12,.5)}
+@media(max-width:860px){.r-about{--shade:linear-gradient(0deg,rgba(11,24,19,.88),rgba(11,24,19,.35) 55%,rgba(11,24,19,.05))}}
+.reveal-static.r-about .r-about-stage > .on-img{opacity:1}

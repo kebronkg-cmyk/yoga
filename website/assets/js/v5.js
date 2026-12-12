@@ -39,3 +39,38 @@
     render(0); addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); kick();
   }
 })();
+
+/* Überblendung (Über mich, Startseite): gleitet weich nach, statt jedem Scroll-Ruck direkt zu folgen */
+(function () {
+  var els = document.querySelectorAll('[data-reveal-smooth]');
+  if (!els.length) return;
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  els.forEach(function (rv) {
+    if (RM) { rv.style.setProperty('--e', 1); rv.classList.add('lit', 'later', 'reveal-static'); return; }
+    var cur = null, running = false;
+    function target() {
+      var r = rv.getBoundingClientRect();
+      var total = r.height - window.innerHeight;
+      var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+      return { p: p, t: Math.min(1, p / 0.62) };
+    }
+    function apply(t, p) {
+      var e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      rv.style.setProperty('--e', e.toFixed(4));
+      rv.classList.toggle('lit', e > 0.5);
+      rv.classList.toggle('later', p > 0.66);
+    }
+    function frame() {
+      var g = target();
+      if (cur === null) cur = g.t;
+      cur += (g.t - cur) * 0.11;
+      if (Math.abs(g.t - cur) < 0.0005) cur = g.t;
+      apply(cur, g.p);
+      if (cur !== g.t) requestAnimationFrame(frame); else running = false;
+    }
+    function wake() { if (!running) { running = true; requestAnimationFrame(frame); } }
+    window.addEventListener('scroll', wake, { passive: true });
+    window.addEventListener('resize', wake);
+    wake();
+  });
+})();
