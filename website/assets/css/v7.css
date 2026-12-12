@@ -300,60 +300,6 @@
 .u7-contact small{display:block;margin-bottom:8px}
 .u7-contact a{color:var(--cream);text-decoration:none;border-bottom:1px solid rgba(255,245,233,.35);padding-bottom:3px}
 
-/* Bildtafel: Schachbrett aus Farbe und Moos-Duoton, feine Trennlinien wie eine botanische Tafel */
-.y7-plate-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 60px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
-.y7-plate-head .x2{margin:0}.y7-plate-head .t{margin:0;color:var(--cream-soft)}
-.y7-plate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(255,245,233,.32);border:1px solid rgba(255,245,233,.32);max-width:1360px;margin:0 auto;width:calc(100% - 2*max(5vw,20px))}
-.y7-plate figure{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--night);container-type:inline-size}
-.y7-plate img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:filter 1.4s var(--ease),transform 2.4s var(--ease)}
-.y7-plate figure::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(8,24,24,.62),rgba(8,24,24,0))}
-.y7-plate figcaption{position:absolute;left:22px;bottom:18px;z-index:2;display:flex;gap:12px;align-items:baseline;color:var(--cream);font:300 italic clamp(18px,1.6vw,22px)/1.2 var(--serif)}
-.y7-plate figcaption span{font:400 11.5px/1 var(--sans);font-style:normal;letter-spacing:.2em;opacity:.8}
-/* Schachbrett: jedes zweite Feld als Moos-Duoton (3 Spalten) */
-.y7-plate figure:hover img{filter:none;transform:scale(1.025)}
-.y7-plate figure:nth-child(6) img{object-position:62% 50%}
-@media(max-width:700px){
-  .y7-plate-head{grid-template-columns:1fr}
-  .y7-plate{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;border-inline:0}
-  .y7-plate figcaption{left:12px;bottom:10px;font-size:16px;gap:8px}
-  /* Schachbrett bei 2 Spalten: Felder 1, 4, 5 */
-}
-/* Schmetterlingslicht: EIN großer Falter (Ashras Nr. 33) spannt sich über die ganze Tafel. Jedes Bild zeigt seinen Ausschnitt davon,
-   innen klar und leicht durchleuchtet, außen abgedunkelt. Maße in Bildbreiten (1cqw = 1 % einer Bildbreite):
-   --pw/--ph = Tafelgröße, --bw/--bh = Faltergröße, --c/--r = Spalte/Zeile des Bildes. */
-.y7-plate{--pw:300;--ph:250;--bw:420;--bh:319;--bx:194;--by:104}
-.y7-plate .lux{position:absolute;inset:0;pointer-events:none;--c:0;--r:0;
-  --ox:calc(var(--c)*-100cqw);--oy:calc(var(--r)*-125cqw);
-  --mp:calc((var(--bx) - var(--bw)/2)*1cqw + var(--ox)) calc((var(--by) - var(--bh)/2)*1cqw + var(--oy));
-  --ms:calc(var(--bw)*1cqw) calc(var(--bh)*1cqw)}
-.y7-plate .lux::before,.y7-plate .lux::after{content:"";position:absolute;inset:0;transition:opacity 1.4s var(--ease);
-  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-.y7-plate .lux::before{background:rgba(8,27,27,.68);
-  -webkit-mask-image:url(../img/art/schmetterling-33-maske.webp),linear-gradient(#000,#000);mask-image:url(../img/art/schmetterling-33-maske.webp),linear-gradient(#000,#000);
-  -webkit-mask-position:var(--mp),0 0;mask-position:var(--mp),0 0;-webkit-mask-size:var(--ms),100% 100%;mask-size:var(--ms),100% 100%;
-  -webkit-mask-composite:xor;mask-composite:exclude}
-/* Licht: in der Mitte klar, zu den Flügelspitzen hin heller durchleuchtet */
-.y7-plate .lux::after{mix-blend-mode:screen;
-  background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,244,228,.3) 20%,rgba(255,240,222,.5) 60%,rgba(255,236,214,.62) 100%) var(--ox) var(--oy)/calc(var(--pw)*1cqw) calc(var(--ph)*1cqw) no-repeat;
-  -webkit-mask-image:url(../img/art/schmetterling-33.webp);mask-image:url(../img/art/schmetterling-33.webp);-webkit-mask-position:var(--mp);mask-position:var(--mp);-webkit-mask-size:var(--ms);mask-size:var(--ms)}
-.y7-plate figure:nth-child(2) .lux,.y7-plate figure:nth-child(5) .lux{--c:1}
-.y7-plate figure:nth-child(3) .lux,.y7-plate figure:nth-child(6) .lux{--c:2}
-.y7-plate figure:nth-child(n+4) .lux{--r:1}
-.y7-plate figure:hover .lux::before,.y7-plate figure:hover .lux::after{opacity:0}
-/* Handy: 2 Spalten, 3 Zeilen; die beiden stärksten Bilder rücken in die mittlere Zeile */
-@media (max-width:700px){
-  .y7-plate{--pw:200;--ph:375;--bw:320;--bh:243;--bx:120;--by:164}
-  .y7-plate figcaption span{display:none}
-  .y7-plate figure:nth-child(1){order:1}.y7-plate figure:nth-child(3){order:2}.y7-plate figure:nth-child(2){order:3}
-  .y7-plate figure:nth-child(5){order:4}.y7-plate figure:nth-child(4){order:5}.y7-plate figure:nth-child(6){order:6}
-  .y7-plate figure .lux{--c:0;--r:0}
-  .y7-plate figure:nth-child(3) .lux{--c:1;--r:0}
-  .y7-plate figure:nth-child(2) .lux{--c:0;--r:1}
-  .y7-plate figure:nth-child(5) .lux{--c:1;--r:1}
-  .y7-plate figure:nth-child(4) .lux{--c:0;--r:2}
-  .y7-plate figure:nth-child(6) .lux{--c:1;--r:2}
-}
-@media (prefers-reduced-motion:reduce){.y7-plate img,.y7-plate .lux::before,.y7-plate .lux::after{transition:none}.y7-plate figure:hover img{transform:none}}
 
 /* Eine Stunde: Farbreise Morgenrosé → Lachs → Terrakotta → Nacht */
 .y7-hour{--bg:#A9503B;--fg:var(--cream);--fg-soft:var(--cream-soft);--acc:var(--rose);--line:rgba(255,245,233,.28);--p:0;
@@ -375,8 +321,8 @@
 .y7-hour[data-phase="1"] .y7-track li:nth-child(-n+1),.y7-hour[data-phase="2"] .y7-track li:nth-child(-n+2),.y7-hour[data-phase="3"] .y7-track li:nth-child(-n+3),.y7-hour[data-phase="4"] .y7-track li{opacity:1;color:var(--fg)}
 .y7-hour[data-phase="1"] .y7-track li:nth-child(-n+1)::before,.y7-hour[data-phase="2"] .y7-track li:nth-child(-n+2)::before,.y7-hour[data-phase="3"] .y7-track li:nth-child(-n+3)::before,.y7-hour[data-phase="4"] .y7-track li::before{background:var(--acc);border-color:var(--acc)}
 .y7-hour-steps{list-style:none;margin:0;padding:0}
-.y7-hour-steps li{min-height:min(74vh,640px);display:flex;flex-direction:column;justify-content:center;padding:40px 0;border-top:1px solid var(--line);transition:border-color 1.3s var(--ease)}
-.y7-hour-steps li:first-child{border-top:0}
+.y7-hour-steps li{display:flex;flex-direction:column;justify-content:center;padding:54px 0;border-top:1px solid var(--line);transition:border-color 1.3s var(--ease)}
+.y7-hour-steps li:first-child{border-top:0;padding-top:0}
 .y7-hour-steps .n{display:flex;align-items:center;gap:14px;font:400 12.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:22px;transition:color 1.3s var(--ease)}
 .y7-hour-steps .n::before{content:"";width:34px;height:1px;background:currentColor;opacity:.7}
 .y7-hour-steps h3{font:400 clamp(40px,4.4vw,64px)/1 var(--serif);letter-spacing:-.02em;margin:0 0 20px}
@@ -390,7 +336,7 @@
   .y7-hour-grid{grid-template-columns:1fr;gap:10px}
   .y7-hour-side{position:static}
   .y7-track{display:none}
-  .y7-hour-steps li{min-height:62vh}
+  .y7-hour-steps li{padding:40px 0}
 }
 @media (prefers-reduced-motion:reduce){.y7-hour,.y7-hour *{transition:none!important}}
 
