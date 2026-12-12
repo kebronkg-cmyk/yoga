@@ -124,7 +124,8 @@
 
 /* ---------------- Yoga ---------------- */
 .y7-hero{position:relative;isolation:isolate;min-height:max(660px,100svh);display:grid;align-items:end;overflow:hidden;color:var(--cream);background:var(--moss)}
-.y7-hero picture,.y7-hero > picture img{position:absolute;inset:0;width:100%;height:100%}
+.y7-hero picture,.y7-hero > picture img{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.y7-hero .wrap{position:relative;z-index:1}
 .y7-hero img{object-fit:cover;object-position:50% 36%;z-index:-2;animation:y7in 2.4s var(--ease) both}
 @keyframes y7in{from{transform:scale(1.05)}to{transform:none}}
 .y7-hero::before{content:"";position:absolute;inset:0 0 auto 0;height:min(34vh,260px);z-index:-1;background:linear-gradient(to bottom,rgba(10,22,16,.7),rgba(10,22,16,0))}
