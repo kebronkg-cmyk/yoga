@@ -171,3 +171,16 @@
 .r-about-text{text-shadow:0 2px 20px rgba(6,16,12,.5)}
 @media(max-width:860px){.r-about{--shade:linear-gradient(0deg,rgba(11,24,19,.88),rgba(11,24,19,.35) 55%,rgba(11,24,19,.05))}}
 .reveal-static.r-about .r-about-stage > .on-img{opacity:1}
+
+/* Startseite: Überleitung zu Über mich, rein typografisch */
+.h-meet{padding-block:clamp(110px,12vw,180px)}
+.h-meet-in{max-width:860px;text-align:center}
+.h-meet .kicker{justify-content:center}
+.h-meet h2{font:400 clamp(46px,6vw,88px)/1 var(--serif);letter-spacing:-.02em;margin:0 0 30px}
+.h-meet h2 em{font-style:italic;font-weight:300;color:var(--koralle-d,#B5523F)}
+.h-meet-text{margin:0 auto;max-width:44ch;font:300 clamp(20px,1.9vw,25px)/1.5 var(--serif);color:var(--ink-soft)}
+.h-meet-links{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 36px;margin:40px 0 0}
+.h-meet-link{position:relative;color:var(--ink);text-decoration:none;font:400 15px/1.4 var(--sans);letter-spacing:.04em;padding-bottom:6px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .55s var(--ease)}
+.h-meet-link:hover{background-size:0 1px;background-position:100% 100%}
+.h-meet-link.soft{color:var(--ink-soft)}
+.h-meet-in::before{content:"";display:block;width:1px;height:70px;margin:0 auto 34px;background:linear-gradient(to bottom,transparent,var(--line,rgba(23,58,60,.25)))}
